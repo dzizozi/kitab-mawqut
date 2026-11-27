@@ -102,7 +102,7 @@ body[data-theme=y2k] { --font: 'Noto Kufi Arabic', 'UILatin', sans-serif; --bg: 
 <header><h1>كتابا موقوتا</h1><div class="mo" id="month"></div></header>
 <main>
  <section class="tab on" id="t-sheet">
-  <div class="sheetbox" id="sheetbox"><iframe id="sheet"></iframe></div>
+  <div class="sheetbox" id="sheetbox"><iframe id="sheet" title="ورقة المواقيت الشهرية"></iframe></div>
   <button class="btn" id="b-print">🖨️ طباعة / حفظ PDF</button>
   <p class="note" style="margin-top:10px">تُفتح نافذة الطباعة في الهاتف: اختر الطابعة، أو «حفظ كملف PDF» ثم شاركه عبر واتساب أو البريد.</p>
  </section>
@@ -118,7 +118,7 @@ body[data-theme=y2k] { --font: 'Noto Kufi Arabic', 'UILatin', sans-serif; --bg: 
    <label>طريقة حساب الأوقات</label><select id="method"></select>
    <label>حساب العصر</label><select id="asr"><option value="1">الجمهور (شافعي، مالكي، حنبلي)</option><option value="2">حنفي</option></select>
    <div class="row"><div><label>بداية الشهر الهجري</label><select id="hijri_mode"></select></div>
-    <div style="flex:.5"><label>تعديل (يوم)</label><select id="hijri_adjust"><option value="-2">-2</option><option value="-1">-1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></div></div>
+    <div style="flex:0 0 84px"><label>تعديل (يوم)</label><select id="hijri_adjust"><option value="-2">-2</option><option value="-1">-1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select></div></div>
    <label class="switch" id="plus1row"><span>إضافة ساعة (+1) للتوقيت الرسمي GMT</span><input type="checkbox" id="morocco_plus1"></label>
    <details><summary>تعديل يدوي للأوقات بالدقائق</summary><div class="tune" id="tune" style="margin-top:8px"></div></details>
   </div>

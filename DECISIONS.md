@@ -1,0 +1,57 @@
+# DECISIONS — كتابا موقوتا (Al-Kitab Al-Mawqut)
+
+One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
+fact (the work was done earlier in November 2026); they record what was compared at the time and why.
+
+## 2026-11-27 — Country list: Moroccan Sahara and naming overrides
+
+- **Candidates**
+  1. Raw CLDR / GeoNames country list (`countryInfo.txt`, Babel territory names) — + automatic, − lists «الصحراء الغربية» (EH) as a separate country and «الأراضي الفلسطينية» for PS.
+  2. CLDR list + a small override table applied in `tools/build_data.py` (EH towns merged into MA, PS shown as «فلسطين»).
+- **Verdict**: one clearly better for a Moroccan app that follows the Ministry of Habous.
+- **Chosen**: 2 — decided by us after the QA report of 2026-11-27. The naming of IL is left to the owner.
+- **Why**: matches the official Moroccan position; the data stays generated from the same open sources.
+
+## 2026-11-23 — Pinned hizb after the Fajr / Maghrib adhkar
+
+- **Candidates**
+  1. Pin the existing hizb card (number, first words, start/end) in the big panel for N minutes.
+  2. Scroll the full hizb text — needs a bundled, licensed Warsh/Hafs text and more storage on TV boxes.
+- **Verdict**: equally possible → shown to the owner.
+- **Chosen**: 1 (start after the adhkar; 10–60 min, default 30 / 40) — chosen by the owner on 2026-11-23.
+- **Why**: works offline with the data already in the app; no extra storage.
+
+## 2026-11-21 — Adhan background videos
+
+- **Candidates**
+  1. Bundle videos in the APK — − TV boxes have little storage, every update gets heavy.
+  2. Optional download from GitHub Releases with an online JSON catalogue (https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) — + free, new clips without an app release, − GitHub assets send no CORS headers (download through a native plugin).
+  3. Built-in vector animation only — + offline, − no real mosque imagery.
+- **Verdict**: 2 + 3 together clearly best for TV boxes.
+- **Chosen**: optional download (2), animation (3) as the offline fallback; format MP4 H.264 (hardware decoded on Android 9 boxes; VP9/H.265/AV1 rejected) — agreed with the owner.
+- **Why**: storage-safe («حماية الذاكرة»: one clip per prayer by default), works offline.
+
+## 2026-11-16 — Option lists on mosque TVs (remote control)
+
+- **Candidates**
+  1. Native `<select>` pop-up — − on some TV WebViews the arrows kept moving the page behind the open list.
+  2. Own option list drawn by the app (`picker.js`), D-pad driven, as Android TV guidance asks for predictable focus (https://developer.android.com/training/tv/start/navigation).
+- **Verdict**: one clearly better (2), measured on the Android 9 and 11 TV emulators.
+- **Chosen**: 2 — decided by us.
+
+## 2026-11 — Prayer-time source
+
+- **Candidates**
+  1. Ministry of Habous published times (https://www.habous.gov.ma) — the official reference in Morocco.
+  2. Astronomical calculation only (standard methods: MWL, Umm al-Qura, …) — + works everywhere, − can differ from the Ministry by minutes.
+  3. Online API of a third-party mosque-display service (e.g. https://mawaqit.net) — − depends on a third party and an account.
+- **Verdict**: 1 for Morocco with 2 as fallback/worldwide is clearly best.
+- **Chosen**: network → local cache → bundled Habous months → calculation calibrated to Habous — decided by us, required by the owner («وفق أوقات وزارة الأوقاف المغربية، ويعمل عالمياً»).
+
+## 2026-11 — App platform
+
+- **Candidates**
+  1. Capacitor (web UI + native Android shell, https://capacitorjs.com) — + one web code base for phone and TV, MIT.
+  2. Native Kotlin per platform — − two code bases.
+- **Chosen**: 1 for Android phone/TV, Python desktop app for Windows/macOS/Linux printing — decided by us.
+- **Why**: free and open-source, one UI for phone and mosque TV.

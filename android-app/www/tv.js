@@ -145,7 +145,8 @@ function dg(s) {
 const hm = d => dg(pad(d.getHours()) + ':' + pad(d.getMinutes()));
 function dur(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
-  return dg(h ? h + ':' + pad(m) + ':' + pad(x) : pad(m) + ':' + pad(x));
+  // h:mm:ss above an hour; below, a unit so «12:05» is never read as a clock time
+  return dg(h ? h + ':' + pad(m) + ':' + pad(x) : m ? m + ':' + pad(x) + ' د' : x + ' ث');
 }
 const at = (day, hhmm) => { const [h, m] = hhmm.split(':').map(Number); return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m, 0); };
 const addMin = (d, n) => new Date(d.getTime() + n * 60000);

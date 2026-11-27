@@ -12,8 +12,15 @@ function visible(el) {
   const s = getComputedStyle(el);
   return s.visibility !== 'hidden' && s.display !== 'none';
 }
+// a full-screen layer (mode choice, dialog) owns the focus: controls hidden behind it are not reachable
+function topLayer() {
+  const ls = [...document.querySelectorAll('#modepick,[role=dialog],[aria-modal=true]')]
+    .filter(l => !l.closest('.hide,[hidden]') && getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width);
+  return ls.pop() || null;
+}
 function focusables() {
-  return [...document.querySelectorAll('button,select,input,textarea,summary,a[href],[tabindex]:not([tabindex="-1"])')]
+  const layer = topLayer();
+  return [...(layer || document).querySelectorAll('button,select,input,textarea,summary,a[href],[tabindex]:not([tabindex="-1"])')]
     .filter(e => e.type !== 'file' && e.type !== 'hidden' && visible(e));
 }
 function scroller(el) {

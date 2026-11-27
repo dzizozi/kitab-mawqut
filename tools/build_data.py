@@ -38,6 +38,13 @@ for line in open(os.path.join(SRC, 'cities15000.txt'), encoding='utf-8'):
         if AR.match(a) and len(a) > 1:
             ar = a; break
     cities.setdefault(cc, []).append([name, ar, round(lat, 4), round(lon, 4), tz, pop])
+# Moroccan Sahara: its towns belong to Morocco (official Moroccan position, the app follows the Ministry of Habous)
+cities.setdefault('MA', []).extend(cities.pop('EH', []))
+countries.pop('EH', None)
+# names that override CLDR
+OVERRIDE = {'PS': dict(ar='فلسطين', fr='Palestine', en='Palestine')}
+for cc, v in OVERRIDE.items():
+    if cc in countries: countries[cc].update(v)
 for cc in cities:
     cities[cc].sort(key=lambda c: -c[5])
 countries = {cc: v for cc, v in countries.items() if cc in cities}
