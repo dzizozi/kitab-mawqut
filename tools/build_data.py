@@ -41,6 +41,14 @@ for line in open(os.path.join(SRC, 'cities15000.txt'), encoding='utf-8'):
 # Moroccan Sahara: its towns belong to Morocco (official Moroccan position, the app follows the Ministry of Habous)
 cities.setdefault('MA', []).extend(cities.pop('EH', []))
 countries.pop('EH', None)
+# Palestine (owner's decision 2026-11-27): one entry «فلسطين» with all its towns, no separate IL entry
+cities.setdefault('PS', []).extend(cities.pop('IL', []))
+countries.pop('IL', None)
+# Arabic names: GeoNames gives Persian/Hebrew-style spellings for some towns
+AR_FIX = {"Jerusalem": "القدس", "West Jerusalem": "القدس الغربية", "Tel Aviv": "تل أبيب", "Haifa": "حيفا", "Bnei Brak": "بني براك", "Ashkelon": "عسقلان", "Hadera": "الخضيرة", "Herzliya": "هرتسليا"}
+for c in cities.get('PS', []):
+    if c[0] in AR_FIX: c[1] = AR_FIX[c[0]]
+cities['PS'].sort(key=lambda c: -c[5])
 # names that override CLDR
 OVERRIDE = {'PS': dict(ar='فلسطين', fr='Palestine', en='Palestine')}
 for cc, v in OVERRIDE.items():

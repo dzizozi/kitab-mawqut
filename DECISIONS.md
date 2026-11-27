@@ -9,7 +9,7 @@ fact (the work was done earlier in November 2026); they record what was compared
   1. Raw CLDR / GeoNames country list (`countryInfo.txt`, Babel territory names) — + automatic, − lists «الصحراء الغربية» (EH) as a separate country and «الأراضي الفلسطينية» for PS.
   2. CLDR list + a small override table applied in `tools/build_data.py` (EH towns merged into MA, PS shown as «فلسطين»).
 - **Verdict**: one clearly better for a Moroccan app that follows the Ministry of Habous.
-- **Chosen**: 2 — decided by us after the QA report of 2026-11-27. The naming of IL is left to the owner.
+- **Chosen**: 2 — decided by us after the QA report of 2026-11-27. IL: the owner decided on 2026-11-27 to show «فلسطين» only, with all its towns (no separate IL entry); a few GeoNames Arabic spellings corrected (القدس، حيفا، عسقلان…).
 - **Why**: matches the official Moroccan position; the data stays generated from the same open sources.
 
 ## 2026-11-23 — Pinned hizb after the Fajr / Maghrib adhkar
