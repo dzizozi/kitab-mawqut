@@ -650,6 +650,7 @@ function settingsHtml() {
     الضغط المطوّل على زر الرجوع يعيدك إلى اختيار الوضع (هاتف / مسجد). قائمة المساجد من OpenStreetMap (© المساهمون، ODbL).</p></div>`;
 }
 let cityRows = [], pendingCity = null, ZSEL = 'panel', ADK = null, adkKey = 'all', GALK = 'fajr', GALS = '', MS = null;
+let galBusy = false;
 function suggest(listEl, items) {
   listEl.innerHTML = items.map(([k, lab]) => `<button data-k="${esc(k)}">${lab}</button>`).join('');
 }
@@ -821,10 +822,17 @@ async function openSettings() {
   const galDraw = () => { const g = $('s-gal'); if (g) g.innerHTML = AD.galleryTiles(cfg, GALK, GALS); };
   galDraw(); AD.catalog().then(c => { galDraw(); if (!c) galInfo('تعذّر تحميل قائمة الفيديوهات: صِل الجهاز بالإنترنت. الرسم المتحرك يعمل دون إنترنت.'); else AD.spaceInfo(cfg).then(galInfo); });
   $('s-gal').onclick = async e => {
-    const b = e.target.closest('[data-vid]'); if (!b || b.disabled) return;
-    const id = b.dataset.vid; b.disabled = true;
-    try { await AD.tileAction(cfg, GALK, id, galInfo); save(); dirty = true; } finally { b.disabled = false; }
-    galDraw(); go($('s-gal').querySelector(`[data-vid="${id}"]`)); setTimeout(() => AD.spaceInfo(cfg).then(t => galInfo($('s-gal-info').textContent + ' · ' + t)), 50);
+    const b = e.target.closest('[data-vid]'); if (!b || b.disabled || galBusy) return;
+    const id = b.dataset.vid, gallery = $('s-gal');
+    const restoreFocus = () => document.activeElement === b || document.activeElement === document.body;
+    b.disabled = true; galBusy = true;
+    try { await AD.tileAction(cfg, GALK, id, galInfo); save(); dirty = true; }
+    finally { b.disabled = false; galBusy = false; }
+    if ($('s-gal') !== gallery) return;
+    const focused = restoreFocus(); galDraw();
+    const tile = gallery.querySelector(`[data-vid="${id}"]`); if (tile && focused) go(tile);
+    const info = $('s-gal-info'), status = info.textContent;
+    AD.spaceInfo(cfg).then(t => { if ($('s-gal') === gallery && info.textContent === status) galInfo(status + ' · ' + t); });
   };
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-ms]'); if (!b) return;

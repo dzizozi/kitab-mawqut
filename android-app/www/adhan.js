@@ -145,7 +145,7 @@ export async function download(v, onPct) {
   try {
     if (P.AdhanMedia) {
       sub = await P.AdhanMedia.addListener('progress', p => { if (p.name === v.id + '.mp4' && onPct) onPct(p.pct); });
-      const r = await P.AdhanMedia.download({ url: remote(v), name: v.id + '.mp4' });
+      const r = await P.AdhanMedia.download({ url: remote(v), name: v.id + '.mp4', bytes: v.bytes });
       const f = files(); f[v.id] = { path: r.path, bytes: r.size }; saveFiles(f);
     } else {                                  // browser test: play from the web
       const f = files(); f[v.id] = { path: remote(v), bytes: v.bytes || 0 }; saveFiles(f);
@@ -211,7 +211,7 @@ export async function tileAction(cfg, k, id, say) {
   }
   if (!files()[id]) {
     say('جارٍ التنزيل… 0%');
-    try { await download(v, pct => say(`جارٍ التنزيل… ${pct}%`)); }
+    try { await download(v, pct => say(pct < 0 ? 'جارٍ التنزيل…' : `جارٍ التنزيل… ${pct}%`)); }
     catch (e) { say('تعذّر التنزيل: ' + (String(e && e.message || e).includes('space') ? 'المساحة غير كافية في الجهاز.' : 'تحقّق من الإنترنت ثم أعد المحاولة.')); return; }
   }
   if (cfg.adhan_protect !== false) {          // memory protection: one video per prayer, the new one replaces the old
