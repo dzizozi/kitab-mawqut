@@ -1,7 +1,7 @@
 // Mobile UI logic (Capacitor / Android). Works in a normal browser too (preview), without native plugins.
 import { S } from './engine/shared.js';
 import * as model from './engine/model.js';
-import { renderHtml } from './engine/render.js';
+import { renderHtml, SHEET_SIZES, sheetSize } from './engine/render.js';
 import * as U from './update.js';
 
 const $ = id => document.getElementById(id);
@@ -24,8 +24,13 @@ function load() { try { return { ...model.DEFAULTS, ...JSON.parse(localStorage.g
 function save() { localStorage.setItem('cfg', JSON.stringify(cfg)); }
 
 function scaleFrames() {
-  const box = $('sheetbox'), w = box.clientWidth; box.style.height = (w * 1123 / 794) + 'px';
-  $('sheet').style.transform = `scale(${w / 794})`;
+  const box = $('sheetbox'), sheet = $('sheet'), w = box.clientWidth;
+  if (!w) return;
+  const page = sheet.contentDocument?.querySelector('.page');
+  const h = Math.max(1123, page ? Math.ceil(page.getBoundingClientRect().height) : 0);
+  box.style.height = (w * h / 794) + 'px';
+  sheet.style.height = h + 'px';
+  sheet.style.transform = `scale(${w / 794})`;
 
 }
 async function refresh(all = true) {
@@ -158,6 +163,17 @@ async function init() {
   $('b-imgdel').onclick = () => change({ mosque_image: '' });
   $('reminder').onchange = async () => { cfg.reminder = $('reminder').checked; save();
     if (cfg.reminder) { await scheduleReminders(); toast('سيصلك إشعار عند دخول كل شهر هجري ✓'); } else { await cancelReminders(); toast('أُلغي التذكير'); } };
+  for (const [id, key] of [['sheet-font-table', 'sheet_table_size'], ['sheet-font-cards', 'sheet_cards_size']]) {
+    const field = $(id);
+    field.innerHTML = SHEET_SIZES.map(n => `<option value="${n}">${n}٪</option>`).join('');
+    field.value = String(sheetSize(cfg[key]));
+    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); thumbsDirty = true; $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); };
+  }
+  $('sheet').addEventListener('load', () => {
+    scaleFrames();
+    const fonts = $('sheet').contentDocument?.fonts;
+    if (fonts) fonts.ready.then(scaleFrames);
+  });
   $('b-print').onclick = doPrint;
   window.addEventListener('resize', scaleFrames);
   await refresh(); setTheme(cfg.theme); scaleFrames();

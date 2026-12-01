@@ -102,6 +102,13 @@ body[data-theme=y2k] { --font: 'Noto Kufi Arabic', 'UILatin', sans-serif; --bg: 
 <header><h1>كتابا موقوتا</h1><div class="mo" id="month"></div></header>
 <main>
  <section class="tab on" id="t-sheet">
+  <details class="panel" id="sheet-fonts">
+   <summary>حجم خط ورقة المواقيت</summary>
+   <div class="row">
+    <div><label for="sheet-font-table">جدول المواقيت</label><select id="sheet-font-table"></select></div>
+    <div><label for="sheet-font-cards">البطاقات السفلية</label><select id="sheet-font-cards"></select></div>
+   </div>
+  </details>
   <div class="sheetbox" id="sheetbox"><iframe id="sheet" title="ورقة المواقيت الشهرية"></iframe></div>
   <button class="btn" id="b-print">🖨️ طباعة / حفظ PDF</button>
   <p class="note" style="margin-top:10px">تُفتح نافذة الطباعة في الهاتف: اختر الطابعة، أو «حفظ كملف PDF» ثم شاركه عبر واتساب أو البريد.</p>

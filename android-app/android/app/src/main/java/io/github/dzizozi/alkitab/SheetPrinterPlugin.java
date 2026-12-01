@@ -33,6 +33,7 @@ public class SheetPrinterPlugin extends Plugin {
                 started = false;
                 printView = new WebView(ctx);
                 printView.getSettings().setAllowFileAccess(true);
+                printView.getSettings().setTextZoom(100); // A4 sheet has its own independent typography controls.
                 final Runnable go = () -> {
                     if (started) return;
                     started = true;
@@ -55,7 +56,7 @@ public class SheetPrinterPlugin extends Plugin {
                     }
                 });
                 String page = html.replace("</style>",
-                        "@media print{@page{size:A4;margin:0}html,body{width:794px;height:1123px}}</style>");
+                        "@media print{@page{size:A4;margin:0}html,body{width:794px}}</style>");
                 printView.loadDataWithBaseURL("file:///android_asset/public/", page, "text/html", "utf-8", null);
                 main.postDelayed(go, 5000);             // safety net
             } catch (Exception e) {

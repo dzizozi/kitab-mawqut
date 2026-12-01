@@ -3,6 +3,12 @@
 One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
 fact (the work was done earlier in November 2026); they record what was compared at the time and why.
 
+## 2026-12-01 — Android monthly sheet: independent text sizes and no row overlap
+
+- **Evidence:** the phone preview had no controls for sheet typography. At 130% text adjustment the bottom cards intersected the table in the browser reproduction; at 160% the overlap reached several rows. This was layout overflow, not missing dates in the model.
+- **Options:** scale the entire preview (helps reading but preserves the overlap), or size table and card text independently in the shared Android preview/PDF renderer and keep the sections in normal flow. Chose the latter: it keeps the paper width and visual theme, persists the two preferences, and makes the footer follow the last day. The preview grows if unusually dense content exceeds the nominal page height.
+- **Regression:** `KITABM-006` covers both controls and the last day on a narrow handset; check PDF separately without printing.
+
 ## 2026-11-27 — Country list: Moroccan Sahara and naming overrides
 
 - **Candidates**

@@ -30,6 +30,33 @@ function gregAr(cc) {
   return S.GREG.ar;
 }
 
+export const SHEET_SIZES = [80, 90, 100, 110, 120];
+export const sheetSize = value => SHEET_SIZES.includes(+value) ? +value : 100;
+function sheetLayout(cfg) {
+  const table = sheetSize(cfg.sheet_table_size) / 100, cards = sheetSize(cfg.sheet_cards_size) / 100;
+  return `
+html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+/* The table's intrinsic height must reserve space before the cards, never paint underneath them. */
+.tbl{display:block;flex:1 0 auto!important} .tbl table{height:auto;table-layout:fixed;border-spacing:0 1px}
+.tbl th{padding:3px 1px;overflow-wrap:break-word;font-size:${12 * table}px}
+.tbl th.side{width:26px} .tbl th.c1{width:21%}
+.tbl th small,.tbl td small,.tbl td.gd i{font-size:${9 * table}px}
+.tbl td{height:19px;padding:1px 2px;font-size:${13 * table}px;line-height:1.1}
+.tbl td.day{white-space:normal;padding-right:4px;font-size:${11.5 * table}px}
+.tbl td.day small,.tbl td.gd i{white-space:nowrap}
+.tbl td.gd i{padding:0 1px;margin:0}
+.bottom .card{min-width:0;padding:6px 9px}
+.bottom .card h3{font-size:${12.5 * cards}px} .bottom .card h3 small{font-size:${10 * cards}px}
+.bottom .evl{font-size:${11 * cards}px;line-height:1.25}
+.bottom .evl .dt{min-width:0;white-space:normal;font-size:${10.5 * cards}px}
+.bottom .evl .fr{font-size:${10 * cards}px} .bottom .evl li{gap:4px;overflow-wrap:break-word}
+.bottom .chip{font-size:${11.5 * cards}px;padding:2px 4px;gap:3px} .bottom .chip span{font-size:${10 * cards}px}
+.foot{white-space:normal}
+/* If unusual content really exceeds A4, preserve it rather than cutting the ending. */
+html,body{height:auto;min-height:1123px;overflow:visible} .page{height:auto;min-height:1123px}
+@media print{html,body,.page{min-height:0} .tbl,.bottom .card{break-inside:avoid}}
+`;
+}
 export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
   theme = theme || cfg.theme || 'glass';
   const L = (cfg.lang2 || 'fr') === 'fr' ? 1 : 2, l2 = L === 1 ? 'fr' : 'en';
@@ -86,7 +113,7 @@ export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
     : `<div class="h-left"><div class="h-title">${UI.in_city[0]} ${esc(cityAr)}</div><div class="h-sub">${esc(cfg.city_name)}</div></div>`;
   const fontCss = FONTS.map(([f, n, w]) => `@font-face{font-family:'${f}';src:url('${fontBase}${n}');font-weight:${w}}`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(monthAr)} ${M.annee}</title>
-<style>${fontCss}${S.themes[theme].css}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
+<style>${fontCss}${S.themes[theme].css}${sheetLayout(cfg)}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
 <div class="page">
  <div class="panel head">
   <div class="h-right"><div class="h-title">${UI.title[0]}</div><div class="h-sub">${UI.title[L]}</div></div>
