@@ -44,7 +44,7 @@ html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!importan
 .tbl td{height:19px;padding:1px 2px;font-size:${13 * table}px;line-height:1.1}
 .tbl td.day{white-space:normal;padding-right:4px;font-size:${11.5 * table}px}
 .tbl td.day small,.tbl td.gd i{white-space:nowrap}
-.tbl td.gd i{padding:0 1px;margin:0}
+.tbl td.gd{white-space:nowrap} .tbl td.gd i{display:inline-block;padding:0 4px;margin:0 4px;line-height:1.35}
 .bottom .card{min-width:0;padding:6px 9px}
 .bottom .card h3{font-size:${12.5 * cards}px} .bottom .card h3 small{font-size:${10 * cards}px}
 .bottom .evl{font-size:${11 * cards}px;line-height:1.25}
