@@ -34,7 +34,9 @@ select, input[type=text], input[type=number], input[type=search] { width: 100%; 
 .switch input { width: 22px; height: 22px; accent-color: var(--accent); flex: none }
 .note { font-size: 12px; line-height: 1.7; opacity: .85 }
 .sheetbox { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 8px 26px rgba(0,0,0,.2); background: #fff; margin-bottom: 12px }
-.sheetbox::before, .th .mini::before { content: 'جارٍ إعداد المعاينة…'; position: absolute; top: 45%; left: 0; right: 0; text-align: center; font-size: 12px; color: #6b7a86 }
+/* loading skeleton under the preview (no text: it would join the card's accessible name) */
+.sheetbox::before, .th .mini::before { content: ''; position: absolute; top: 6%; left: 8%; right: 8%; bottom: 6%; border-radius: 6px; background: linear-gradient(#e3e9ee,#e3e9ee) 0 0/100% 9% no-repeat, repeating-linear-gradient(#eef2f5 0 4%, transparent 4% 7%) 0 16%/100% 70% no-repeat; animation: km-sk 1.2s ease-in-out infinite alternate }
+@keyframes km-sk { from { opacity: .45 } to { opacity: 1 } }
 .sheetbox iframe { position: absolute; top: 0; right: 0; width: 794px; height: 1123px; border: 0; transform-origin: top right }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .th { padding: 6px; border-radius: 14px; border: 2px solid transparent; text-align: center }
