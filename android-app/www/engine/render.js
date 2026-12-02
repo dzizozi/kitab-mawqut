@@ -57,6 +57,29 @@ html,body{height:auto;min-height:1123px;overflow:visible} .page{height:auto;min-
 @media print{html,body,.page{min-height:0} .tbl,.bottom .card{break-inside:avoid}}
 `;
 }
+// Flex `gap` is ignored by Android WebView 66–83 (Chrome 84+ feature): the sheet's header, event list and footer
+// items touched on TV boxes. Rewrite every flex gap as child margins (same spacing everywhere); grid gap stays.
+export function noFlexGap(css) {
+  const flex = new Set(), dirCol = new Set(), extra = [];
+  const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  for (const [, sel, body] of blocks) {
+    const ss = sel.split(',').map(s => s.trim());
+    if (/display\s*:\s*(inline-)?flex/.test(body)) ss.forEach(s => flex.add(s));
+    if (/display\s*:\s*(block|grid|inline|none)\b/.test(body)) ss.forEach(s => flex.delete(s));
+    if (/flex-direction\s*:\s*column/.test(body)) ss.forEach(s => dirCol.add(s));
+  }
+  const out = css.replace(/([^{}]+)\{([^{}]*)\}/g, (all, sel, body) => {
+    const isFlex = s => flex.has(s) || [...flex].some(f => s.endsWith(' ' + f));
+    const ss = sel.split(',').map(s => s.trim()).filter(isFlex);
+    const m = body.match(/(?:^|;)\s*gap\s*:\s*([^;}]+)/);
+    if (!ss.length || !m) return all;
+    const parts = m[1].trim().split(/\s+/), row = parts[0], col = parts[parts.length - 1];
+    for (const s of ss) extra.push(dirCol.has(s) || [...dirCol].some(f => s.endsWith(' ' + f)) ? `${s}>*+*{margin-top:${row}}` : `${s}>*+*{margin-right:${col}}`);
+    return `${sel}{${body.replace(/(^|;)\s*gap\s*:\s*[^;}]+/, '$1gap:0')}}`;
+  });
+  return out + '\n' + extra.join('\n');
+}
+
 export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
   theme = theme || cfg.theme || 'glass';
   const L = (cfg.lang2 || 'fr') === 'fr' ? 1 : 2, l2 = L === 1 ? 'fr' : 'en';
@@ -113,7 +136,7 @@ export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
     : `<div class="h-left"><div class="h-title">${UI.in_city[0]} ${esc(cityAr)}</div><div class="h-sub">${esc(cfg.city_name)}</div></div>`;
   const fontCss = FONTS.map(([f, n, w]) => `@font-face{font-family:'${f}';src:url('${fontBase}${n}');font-weight:${w}}`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(monthAr)} ${M.annee}</title>
-<style>${fontCss}${S.themes[theme].css}${sheetLayout(cfg)}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
+<style>${fontCss}${noFlexGap(S.themes[theme].css + sheetLayout(cfg))}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
 <div class="page">
  <div class="panel head">
   <div class="h-right"><div class="h-title">${UI.title[0]}</div><div class="h-sub">${UI.title[L]}</div></div>

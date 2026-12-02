@@ -3,6 +3,12 @@
 One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
 fact (the work was done earlier in November 2026); they record what was compared at the time and why.
 
+## 2026-12-02 — Mosque mode orientation and flex spacing on old WebViews
+- **Options**: (1) let the mosque screen follow the device rotation; (2) lock mosque mode to landscape and free it again in phone mode, as MAWAQIT for TV does (https://play.google.com/store/apps/details?id=com.mawaqit.androidtv); (3) build a separate portrait layout.
+- **Verdict**: one clearly better: 2. TV screens are landscape, and a portrait layout would be a second design to maintain.
+- **Chosen**: 2, decided by us after QA round 3 (`ScreenPlugin.landscape`, SENSOR_LANDSCAPE in mosque mode, UNSPECIFIED in phone mode).
+- **Flex gap**: Android WebView 66–83 ignores `gap` in flex containers. Options were hand-written margins, a build-time rewrite, or a runtime rewrite. Chosen: a runtime rewrite into child margins (`flexgap.js` for the app UI, `noFlexGap()` in `engine/render.js` for the sheet), applied on every WebView so all devices get the same spacing. Grid `gap` is supported there and stays.
+
 ## 2026-12-01 — Android monthly sheet: independent text sizes and no row overlap
 
 - **Evidence:** the phone preview had no controls for sheet typography. At 130% text adjustment the bottom cards intersected the table in the browser reproduction; at 160% the overlap reached several rows. This was layout overflow, not missing dates in the model.

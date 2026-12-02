@@ -25,7 +25,7 @@ export function openPicker(select) {
   const opts = Array.prototype.slice.call(select.options);
   box.innerHTML = `<div class="pk">${title ? `<h4></h4>` : ''}<div class="ls">${opts.map((o, i) =>
     `<button data-i="${i}"${i === select.selectedIndex ? ' class="cur"' : ''}${o.disabled ? ' disabled' : ''}></button>`).join('')}</div>
-    <small>▲▼ للاختيار · OK للتأكيد · الرجوع للإلغاء</small></div>`;
+    <small class="km-keyhint">▲▼ للاختيار · OK للتأكيد · الرجوع للإلغاء</small></div>`;
   if (title) box.querySelector('h4').textContent = title;
   const bs = box.querySelectorAll('button');
   opts.forEach((o, i) => { bs[i].textContent = o.textContent; });
@@ -72,11 +72,21 @@ export function pickerKey(e) {
 
 // every <select> on the page opens this list instead of the native one (remote OK, touch and mouse)
 export function takeOverSelects(root = document) {
+  // touchstart is NOT cancelled, so a finger dragging over a field still scrolls the page; only a real tap
+  // (moved < 10 px) opens the list. mousedown/click stay cancelled so the native list never appears.
+  let t0 = null;
+  const sel = e => { const s = e.target && e.target.tagName === 'SELECT' ? e.target : null; return s && !s.disabled ? s : null; };
+  root.addEventListener('touchstart', e => { const s = sel(e); t0 = s && e.touches[0] ? { s, x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { capture: true, passive: true });
+  root.addEventListener('touchend', e => {
+    const s = sel(e); if (!s) return;
+    e.preventDefault(); e.stopPropagation();                 // no synthetic click / native list
+    const c = e.changedTouches[0], st = t0; t0 = null;
+    if (st && st.s === s && c && Math.abs(c.clientX - st.x) < 10 && Math.abs(c.clientY - st.y) < 10) openPicker(s);
+  }, true);
   const stop = e => {
-    const s = e.target && e.target.tagName === 'SELECT' ? e.target : null;
-    if (!s || s.disabled) return;
+    const s = sel(e); if (!s) return;
     e.preventDefault(); e.stopPropagation();
-    if (e.type === 'click' || e.type === 'touchend') openPicker(s);
+    if (e.type === 'click') openPicker(s);                    // mouse, keyboard / remote OK
   };
-  for (const t of ['mousedown', 'touchstart', 'touchend', 'click']) root.addEventListener(t, stop, true);
+  for (const t of ['mousedown', 'click']) root.addEventListener(t, stop, true);
 }

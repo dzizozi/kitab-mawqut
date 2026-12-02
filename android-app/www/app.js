@@ -9,14 +9,22 @@ const CAP = globalThis.Capacitor;
 const P = (CAP && CAP.Plugins) || {};
 const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
 const PR = [['fajr', 'الصبح'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
-let cfg, M, cityRows = [], thumbsDirty = true;
+let cfg, M, cityRows = [], thumbsDirty = true, thumbsRun = 0;
+// One thumbnail at a time: setting all 8 srcdoc at once made weak GPUs (TV boxes, software-rendered emulators)
+// parse and paint 8 full A4 sheets in one go and block the UI thread > 5 s → Android "not responding" (ANR).
 function fillThumbs() {
   if (!thumbsDirty || !M) return;
   thumbsDirty = false;
-  document.querySelectorAll('.th iframe').forEach(f => {
+  const run = ++thumbsRun, frames = [...document.querySelectorAll('.th iframe')];
+  const next = i => {
+    if (run !== thumbsRun || i >= frames.length) return;     // a newer refresh restarted the queue
+    const f = frames[i];
     const z = (f.parentElement.clientWidth || 160) / 794;     // zoom inside the document (WebView-safe)
+    let go = false; const after = () => { if (go) return; go = true; setTimeout(() => requestAnimationFrame(() => next(i + 1)), 60); };
+    f.addEventListener('load', after, { once: true }); setTimeout(after, 1500);   // never stall the queue
     f.srcdoc = renderHtml(M, cfg, f.dataset.k).replace('</style>', `html{zoom:${z}}</style>`);
-  });
+  };
+  requestAnimationFrame(() => next(0));
 }
 
 function toast(t, ms = 2800) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), ms); }
@@ -191,8 +199,10 @@ function chooseMode() {
 // long press on the remote «Back» (sent by MainActivity): back to the phone / mosque choice
 window.kmLongBack = () => { localStorage.removeItem('mode'); location.reload(); };
 async function boot() {
+  (await import('./flexgap.js')).watchFlexGap();          // WebView 66–83: flex gap → margins
   const { enableRemote } = await import('./remote.js');
   const mode = localStorage.getItem('mode');
+  if (mode !== 'tv') try { if (P.Screen && P.Screen.landscape) P.Screen.landscape({ on: false }); } catch (e) { }   // phone: follow the device
   if (mode !== 'tv') enableRemote();                     // phone layout: usable with a TV remote too
   if (!mode) await chooseMode();
   if (localStorage.getItem('mode') === 'tv') { const tv = await import('./tv.js'); await tv.start(); return; }

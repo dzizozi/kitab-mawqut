@@ -1114,6 +1114,7 @@ export async function start() {
    <div id="tv-abg"></div><div id="tv-over"></div><div id="tv-abar"></div><div id="tv-settings"></div>`;
   applyTheme();
   try { if (P.Screen) await P.Screen.keepOn({ on: true }); } catch (e) { }
+  try { if (P.Screen && P.Screen.landscape) await P.Screen.landscape({ on: true }); } catch (e) { }   // portrait phone/tablet: mosque screen still landscape
   applyRes();
   await model.loadPlaces();
   [AHZAB, Q] = await Promise.all([fetch('data/ahzab.json').then(r => r.json()), fetch('data/adhkar_quran.json').then(r => r.json())]);

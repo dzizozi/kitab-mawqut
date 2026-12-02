@@ -14,6 +14,17 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /** Mosque display mode: keep the TV screen on, and choose the output resolution (1080p / 4K). */
 @CapacitorPlugin(name = "Screen")
 public class ScreenPlugin extends Plugin {
+    /** Mosque mode is always landscape (like a TV); phone mode follows the device again. */
+    @PluginMethod
+    public void landscape(PluginCall call) {
+        final boolean on = call.getBoolean("on", true);
+        getActivity().runOnUiThread(() -> {
+            getActivity().setRequestedOrientation(on ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                                                     : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+            JSObject r = new JSObject(); r.put("on", on); call.resolve(r);
+        });
+    }
+
     @PluginMethod
     public void keepOn(PluginCall call) {
         final boolean on = call.getBoolean("on", true);

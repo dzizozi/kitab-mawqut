@@ -89,7 +89,12 @@ export function enableRemote() {
     const el = e.target; if (isTV()) return; if (TEXT(el) && el.dataset.kmro) { el.readOnly = false; delete el.dataset.kmro; }
   });
   const st = document.createElement('style');
-  st.textContent = ':focus-visible,select:focus,button:focus{outline:3px solid #e0a100 !important;outline-offset:2px}';
+  // ring + remote hints only while keys are in use (WebView 83 has no :focus-visible); touch hides them again
+  st.textContent = 'html.keys :focus,html.keys select:focus,html.keys button:focus{outline:3px solid #e0a100 !important;outline-offset:2px}html:not(.keys) .km-keyhint{display:none!important}';
+  const cl = document.documentElement.classList;
+  if (isTV()) cl.add('keys');
+  document.addEventListener('keydown', () => cl.add('keys'), true);
+  for (const t of ['pointerdown', 'touchstart', 'mousedown']) document.addEventListener(t, () => { if (!isTV()) cl.remove('keys'); }, { capture: true, passive: true });
   document.head.appendChild(st);
 }
 export const usingRemote = () => remote;
