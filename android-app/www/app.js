@@ -9,24 +9,9 @@ const CAP = globalThis.Capacitor;
 const P = (CAP && CAP.Plugins) || {};
 const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
 const PR = [['fajr', 'الصبح'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
-let cfg, M, cityRows = [], thumbsDirty = true, thumbsRun = 0;
-// One thumbnail at a time: setting all 8 srcdoc at once made weak GPUs (TV boxes, software-rendered emulators)
-// parse and paint 8 full A4 sheets in one go and block the UI thread > 5 s → Android "not responding" (ANR).
-function fillThumbs() {
-  if (!thumbsDirty || !M) return;
-  thumbsDirty = false;
-  const run = ++thumbsRun, frames = [...document.querySelectorAll('.th iframe')];
-  const next = i => {
-    if (run !== thumbsRun || i >= frames.length) return;     // a newer refresh restarted the queue
-    const f = frames[i];
-    const z = (f.parentElement.clientWidth || 160) / 794;     // zoom inside the document (WebView-safe)
-    let go = false; const after = () => { if (go) return; go = true; setTimeout(() => requestAnimationFrame(() => next(i + 1)), 60); };
-    f.addEventListener('load', after, { once: true }); setTimeout(after, 1500);   // never stall the queue
-    f.srcdoc = renderHtml(M, cfg, f.dataset.k).replace('</style>', `html{zoom:${z}}</style>`);
-  };
-  requestAnimationFrame(() => next(0));
-}
-
+let cfg, M, cityRows = [];
+// «التصميم» shows still WebP images of each style (img/themes/<key>.webp, built by tools/make_theme_thumbs.py).
+// 8 live A4 sheets in iframes froze weak GPUs (Android "isn't responding", QA round 4); the live sheet stays in «الورقة».
 function toast(t, ms = 2800) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), ms); }
 function load() { try { return { ...model.DEFAULTS, ...JSON.parse(localStorage.getItem('cfg') || '{}') }; } catch (e) { return { ...model.DEFAULTS }; } }
 function save() { localStorage.setItem('cfg', JSON.stringify(cfg)); }
@@ -45,8 +30,6 @@ async function refresh(all = true) {
   M = await model.buildModel(cfg);
   const html = renderHtml(M, cfg, cfg.theme);
   $('sheet').srcdoc = html;
-  thumbsDirty = true;
-  if (all && $('t-design').classList.contains('on')) fillThumbs();
   const n = M.nxt[0], f = d => d.toISOString().slice(0, 10).split('-').reverse().join('/');
   $('month').innerHTML = `<b>${S.HIJRI.ar[M.mois - 1]} ${M.annee}</b><br>القادم: ${S.HIJRI.ar[n.mois - 1]} ${f(n.debut)}`;
   if (cfg.reminder) scheduleReminders();
@@ -146,14 +129,14 @@ async function init() {
   $('country').innerHTML = model.countries().map(([cc, ar, fr, en]) => `<option value="${cc}">${ar}</option>`).join('');
   $('method').innerHTML = S.METHOD_ORDER.map(k => `<option value="${k}">${S.METHODS[k].ar}</option>`).join('');
   $('tune').innerHTML = PR.map(([k, n]) => `<div><label>${n}</label><input type="number" id="t_${k}" min="-30" max="30"></div>`).join('');
-  $('gallery').innerHTML = S.themeOrder.map(k => `<div class="th" data-k="${k}"><div class="mini"><iframe data-k="${k}" tabindex="-1"></iframe></div>
+  $('gallery').innerHTML = S.themeOrder.map(k => `<div class="th" data-k="${k}"><div class="mini"><img src="img/themes/${k}.webp" alt="" loading="lazy" decoding="async"></div>
      <span>${S.themes[k].ar}</span><small>${S.themes[k].en}</small></div>`).join('');
   document.querySelectorAll('.th').forEach(e => e.onclick = () => setTheme(e.dataset.k));
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + b.dataset.t));
     $('citylist').classList.add('hide');
-    setTimeout(() => { scaleFrames(); if (b.dataset.t === 'design') fillThumbs(); }, 30);
+    setTimeout(scaleFrames, 30);
   });
   fillForm();
   $('country').onchange = () => change({ country: $('country').value });
@@ -175,7 +158,7 @@ async function init() {
     const field = $(id);
     field.innerHTML = SHEET_SIZES.map(n => `<option value="${n}">${n}٪</option>`).join('');
     field.value = String(sheetSize(cfg[key]));
-    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); thumbsDirty = true; $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); };
+    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); };
   }
   $('sheet').addEventListener('load', () => {
     scaleFrames();

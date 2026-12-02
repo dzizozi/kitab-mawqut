@@ -90,7 +90,7 @@ export function enableRemote() {
   });
   const st = document.createElement('style');
   // ring + remote hints only while keys are in use (WebView 83 has no :focus-visible); touch hides them again
-  st.textContent = 'html.keys :focus,html.keys select:focus,html.keys button:focus{outline:3px solid #e0a100 !important;outline-offset:2px}html:not(.keys) .km-keyhint{display:none!important}';
+  st.textContent = 'html.keys :focus,html.keys select:focus,html.keys button:focus{outline:3px solid #e0a100 !important;outline-offset:2px}html:not(.keys) .km-keyhint{display:none!important}html:not(.keys) :focus{outline:none!important}';
   const cl = document.documentElement.classList;
   if (isTV()) cl.add('keys');
   document.addEventListener('keydown', () => cl.add('keys'), true);

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Build-time helper (not linked from the app): renders one theme's monthly sheet full-page so
+     tools/make_theme_thumbs.py can screenshot it into img/themes/<key>.webp. Usage: tools-thumb.html?k=glass -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0}</style></head><body>
+<script src="lib/astronomy.browser.min.js"></script>
+<script type="module">
+import * as model from './engine/model.js';
+import { renderHtml } from './engine/render.js';
+const k = new URLSearchParams(location.search).get('k') || 'glass';
+const cfg = { ...model.DEFAULTS };
+const M = await model.buildModel(cfg, new Date(2026, 10, 21));
+const f = document.createElement('iframe'); f.style.cssText = 'border:0;width:794px;height:1123px;display:block';
+f.onload = async () => { await f.contentDocument.fonts.ready; window.READY = true; };
+f.srcdoc = renderHtml(M, cfg, k); document.body.appendChild(f);
+</script></body></html>

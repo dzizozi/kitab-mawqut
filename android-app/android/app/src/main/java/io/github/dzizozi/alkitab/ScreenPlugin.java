@@ -21,6 +21,13 @@ public class ScreenPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             getActivity().setRequestedOrientation(on ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                                                      : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+            // mosque display: full screen (status / navigation bars hidden, a swipe shows them briefly)
+            Window w = getActivity().getWindow();
+            androidx.core.view.WindowInsetsControllerCompat c = androidx.core.view.WindowCompat.getInsetsController(w, w.getDecorView());
+            if (on) {
+                c.setSystemBarsBehavior(androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars());
+            } else c.show(androidx.core.view.WindowInsetsCompat.Type.systemBars());
             JSObject r = new JSObject(); r.put("on", on); call.resolve(r);
         });
     }

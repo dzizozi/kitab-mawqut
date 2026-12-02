@@ -3,6 +3,16 @@
 One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
 fact (the work was done earlier in November 2026); they record what was compared at the time and why.
 
+## 2026-12-02 — Design gallery thumbnails («التصميم»)
+- **Options**:
+  1. 8 live A4 sheets in iframes (what we had).
+  2. The same iframes, but loaded lazily, one at a time, only when visible.
+  3. Still images per style, generated at build time from the same renderer, as template galleries do (Canva, Google Docs template gallery).
+- **Verdict**: one clearly better: 3. QA round 4 measured an Android "isn't responding" in 4 of 10 cold starts with option 1 on WebView 83 with software graphics. Option 2 already failed in round 4 (f03fa2e), because each thumbnail is still a full document on the GPU.
+- **Chosen**: 3, decided by us. `tools/make_theme_thumbs.py` writes `android-app/www/img/themes/<key>.webp` (300 px wide, ~25 KB each). The live sheet stays only in «الورقة», which shows the user's real city, month and font sizes.
+- **Trade-off**: the thumbnails show a sample month (Casablanca, Joumada II 1448) rather than the user's own data. Re-run the tool after any theme change.
+- **Mosque mode**: also full screen on phones and tablets (system bars hidden, a swipe shows them). TV boxes have no bars.
+
 ## 2026-12-02 — Mosque mode orientation and flex spacing on old WebViews
 - **Options**: (1) let the mosque screen follow the device rotation; (2) lock mosque mode to landscape and free it again in phone mode, as MAWAQIT for TV does (https://play.google.com/store/apps/details?id=com.mawaqit.androidtv); (3) build a separate portrait layout.
 - **Verdict**: one clearly better: 2. TV screens are landscape, and a portrait layout would be a second design to maintain.
