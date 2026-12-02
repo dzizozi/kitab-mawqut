@@ -38,20 +38,22 @@ select, input[type=text], input[type=number], input[type=search] { width: 100%; 
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .th { padding: 6px; border-radius: 14px; border: 2px solid transparent; text-align: center }
 .th.on { border-color: var(--accent); background: var(--sel) }
-.th .mini { position: relative; overflow: hidden; aspect-ratio: 794/1123; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15) }
+.th .mini { position: relative; overflow: hidden; height: 0; padding-top: 141.44%; /* A4 794×1123 — no aspect-ratio: WebView 66/83 */ border-radius: 8px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15) }
 .th iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none }
 .th span { display: block; font-size: 13px; font-weight: 700; margin-top: 6px } .th small { font-size: 10.5px; opacity: .6 }
 .tune { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px } .tune label { margin: 0 0 2px; text-align: center }
-details summary { font-size: 13px; font-weight: 700; margin-top: 12px }
+details summary { font-size: 13px; font-weight: 700; margin-top: 12px; min-height: 48px; display: flex; align-items: center; cursor: pointer }
+#sheet-fonts { padding-top: 0; padding-bottom: 6px } #sheet-fonts summary { margin-top: 0 }
 .citylist { max-height: 220px; overflow-y: auto; margin-top: 4px; border-radius: 10px; background: var(--field) }
 .citylist div { padding: 10px 12px; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,.06) } .citylist div small { opacity: .6; margin-right: 6px }
 .imgrow { display: flex; gap: 10px; align-items: center; margin-top: 8px }
 .ph { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--field); flex: none; display: grid; place-items: center; font-size: 22px }
 .ph img { width: 100%; height: 100%; object-fit: cover }
 nav { display: flex; background: var(--panel); border-top: var(--border); padding-bottom: env(safe-area-inset-bottom); backdrop-filter: var(--blur) }
-nav button { flex: 1; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 0 10px; border: 0; background: none; color: var(--fg); opacity: .6 }
+nav button { flex: 1; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 0 10px; margin: 6px 4px; min-height: 48px; border: 0; border-radius: 14px; background: none; color: var(--fg); opacity: .6; transition: transform .12s, box-shadow .12s }
+nav button:active { transform: translateY(1px) scale(.97) }
 nav button svg { display: block; margin: 0 auto 2px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8 }
-nav button.on { opacity: 1; color: var(--accent) }
+nav button.on { opacity: 1; color: var(--accent); background: var(--sel, rgba(255,255,255,.55)); box-shadow: 0 3px 10px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.7) }
 #toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: var(--btn); color: var(--btnfg); padding: 10px 20px;
   border-radius: 24px; font-size: 13.5px; font-weight: 700; opacity: 0; transition: .25s; pointer-events: none; z-index: 9; max-width: 88% }
 #toast.on { opacity: 1 }
@@ -60,7 +62,8 @@ nav button.on { opacity: 1; color: var(--accent) }
 #modepick .mp { width: 100%; max-width: 560px; text-align: center; color: #fff }
 #modepick h1 { font-size: 30px; margin-bottom: 6px } #modepick p { opacity: .85; margin-bottom: 18px }
 #modepick button { display: block; width: 100%; margin: 12px 0; padding: 18px; border-radius: 18px; border: 3px solid transparent; background: rgba(255,255,255,.12);
-  color: #fff; font: inherit; text-align: center; cursor: pointer } #modepick button b { display: block; font-size: 20px } #modepick button span { font-size: 13px; opacity: .8 }
+  color: #fff; font: inherit; text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .12s }
+#modepick button:active { transform: translateY(2px) } #modepick button b { display: block; font-size: 20px } #modepick button span { font-size: 13px; opacity: .8 }
 #modepick button:focus { outline: none; border-color: #f5d58a; background: rgba(255,255,255,.22) } #modepick .small { font-size: 12px; opacity: .6; margin-top: 10px }
 
 body[data-theme=glass] { --font: 'Noto Kufi Arabic', 'UILatin', sans-serif; --bg: linear-gradient(140deg,#cdeee3,#dfe5fb 50%,#f8e7cf); --fg: #17324a;
