@@ -10,6 +10,8 @@ const CSS = `#km-pick{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000
 #km-pick button{display:block;width:100%;text-align:right;font:inherit;font-size:18px;padding:10px 16px;margin:3px 0;border:2px solid transparent;border-radius:10px;background:#f4f7f8;color:#1d2b36}
 #km-pick button.cur{background:#e3f1ec;color:#0f5e4f;font-weight:700}
 #km-pick button.cur:after{content:' ✓'}
+#km-pick button[disabled]{background:transparent;color:#9aa6ae;opacity:.6;cursor:default}
+#km-pick button[disabled]:after{content:' — لا يتسع';font-size:13px}
 #km-pick button:focus{outline:none;border-color:#e0a100;background:#fff6dc;box-shadow:0 0 0 3px rgba(224,161,0,.35)}
 #km-pick small{display:block;padding:8px 20px 12px;color:#789;font-size:13px}`;
 
