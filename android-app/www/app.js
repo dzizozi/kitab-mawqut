@@ -132,10 +132,15 @@ async function init() {
   $('gallery').innerHTML = S.themeOrder.map(k => `<div class="th" data-k="${k}"><div class="mini"><img src="img/themes/${k}.webp" alt="" loading="lazy" decoding="async"></div>
      <span>${S.themes[k].ar}</span><small>${S.themes[k].en}</small></div>`).join('');
   document.querySelectorAll('.th').forEach(e => e.onclick = () => setTheme(e.dataset.k));
+  const tabScroll = {};                                   // each tab keeps its own scroll position (Material)
+  const scroller = () => document.querySelector('main') || document.scrollingElement;   // <main> is the scroll box
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    const cur = document.querySelector('nav button.on');
+    if (cur) tabScroll[cur.dataset.t] = scroller().scrollTop;
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + b.dataset.t));
     $('citylist').classList.add('hide');
+    scroller().scrollTop = tabScroll[b.dataset.t] || 0;
     setTimeout(scaleFrames, 30);
   });
   fillForm();
@@ -176,7 +181,10 @@ function chooseMode() {
     const pick = m => { localStorage.setItem('mode', m); box.classList.add('hide'); ok(m); };
     $('m-phone').onclick = () => pick('phone'); $('m-tv').onclick = () => pick('tv');
     // a TV box has no touch screen: start with the focus on the first button for the remote control
-    setTimeout(() => $(matchMedia('(pointer: coarse)').matches ? 'm-phone' : 'm-tv').focus(), 50);
+    // TV or not from the system (UiModeManager / leanback); the pointer media query is only the browser fallback
+    (async () => { let tv = !matchMedia('(pointer: coarse)').matches;
+      try { if (P.Screen && P.Screen.isTv) tv = (await P.Screen.isTv()).tv; } catch (e) { }
+      setTimeout(() => $(tv ? 'm-tv' : 'm-phone').focus(), 50); })();
   });
 }
 // long press on the remote «Back» (sent by MainActivity): back to the phone / mosque choice

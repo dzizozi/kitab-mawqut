@@ -14,6 +14,15 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /** Mosque display mode: keep the TV screen on, and choose the output resolution (1080p / 4K). */
 @CapacitorPlugin(name = "Screen")
 public class ScreenPlugin extends Plugin {
+    /** Real TV / TV box (leanback or television UI mode): the first-run chooser highlights «في المسجد». */
+    @PluginMethod
+    public void isTv(PluginCall call) {
+        android.app.UiModeManager um = (android.app.UiModeManager) getContext().getSystemService(android.content.Context.UI_MODE_SERVICE);
+        boolean tv = (um != null && um.getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION)
+                || getContext().getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK);
+        JSObject r = new JSObject(); r.put("tv", tv); call.resolve(r);
+    }
+
     /** Mosque mode is always landscape (like a TV); phone mode follows the device again. */
     @PluginMethod
     public void landscape(PluginCall call) {

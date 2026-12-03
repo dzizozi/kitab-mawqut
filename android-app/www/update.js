@@ -197,7 +197,7 @@ export function aboutHtml() {
     ملاحظاتكم واقتراحاتكم: <a href="mailto:${FEEDBACK}?subject=${encodeURIComponent('كتابا موقوتا ' + VERSION)}" dir="ltr">${FEEDBACK}</a><br>
     <small>آخر اتصال بالإنترنت: ${f('km_online')} · آخر بحث عن تحديث: ${f('km_upd_checked')}<br>
     برنامج حر مفتوح المصدر (MIT). مواقيت المغرب: وزارة الأوقاف والشؤون الإسلامية. المساجد: © OpenStreetMap.</small><br>
-    <button id="km-chk">البحث عن نسخة جديدة الآن</button> <span id="km-chk-st"></span></div>`;
+    <button id="km-chk" class="btn sec" style="width:auto;min-height:48px;padding:10px 18px;font-size:14px;border-radius:14px">البحث عن نسخة جديدة الآن</button> <span id="km-chk-st"></span></div>`;
 }
 export function wireAbout(tv) {
   const b = document.getElementById('km-chk'); if (!b) return;
