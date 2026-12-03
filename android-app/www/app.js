@@ -1,7 +1,7 @@
 // Mobile UI logic (Capacitor / Android). Works in a normal browser too (preview), without native plugins.
 import { S } from './engine/shared.js';
 import * as model from './engine/model.js';
-import { renderHtml, SHEET_SIZES, sheetSize } from './engine/render.js';
+import { renderHtml, SHEET_SIZES, sheetSize, sheetSizeCss } from './engine/render.js';
 import * as U from './update.js';
 
 const $ = id => document.getElementById(id);
@@ -38,6 +38,54 @@ function setTheme(k) {
   cfg.theme = k; document.body.dataset.theme = k; save();
   document.querySelectorAll('.th').forEach(e => e.classList.toggle('on', e.dataset.k === k));
   $('sheet').srcdoc = renderHtml(M, cfg, k);
+  if (sizeLimitsReady) setTimeout(updateSizeLimits, 600);   // another style has other room: re-check the limits
+}
+
+// ---------------------------------------------------------------- sheet text sizes (owner, 2026-12-03)
+// The table and the bottom cards are sized separately; shrinking one frees room for the other, but the pair
+// must stay on one A4 page and never overlap. One hidden A4 probe, used one render at a time (no GPU burst).
+const SIZE_FIELDS = [['sheet-font-table', 'sheet_table_size'], ['sheet-font-cards', 'sheet_cards_size']];
+const A4H = 1123; let probe, probeKey = '', sizeLimitsReady = false, limitsRun = 0;
+// render the sheet once in the probe, then only swap the size rules and read the height (a reflow, no reload)
+const probeReady = () => new Promise(ok => {
+  const key = cfg.theme + '|' + JSON.stringify({ ...cfg, sheet_table_size: 0, sheet_cards_size: 0 });
+  if (probe && probeKey === key) return ok();
+  if (!probe) {
+    probe = document.createElement('iframe'); probe.tabIndex = -1; probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:fixed;left:-3000px;top:0;width:794px;height:1123px;border:0;visibility:hidden';
+    document.body.appendChild(probe);
+  }
+  probe.onload = async () => { try { await probe.contentDocument.fonts.ready; } catch (e) { } probeKey = key; ok(); };
+  probe.srcdoc = renderHtml(M, cfg, cfg.theme);
+});
+function probeHeight(table, cards) {
+  const d = probe.contentDocument; let s = d.getElementById('km-sz');
+  if (!s) { s = d.createElement('style'); s.id = 'km-sz'; d.head.appendChild(s); }
+  s.textContent = sheetSizeCss(table / 100, cards / 100).replace(/(^|[;{\s])gap:[^;}]*;?/g, '$1');   // gaps stay as rendered
+  return d.documentElement.scrollHeight;
+}
+function maxSize(key) {                            // largest size of this part that fits with the other part as set
+  const other = key === 'sheet_table_size' ? 'sheet_cards_size' : 'sheet_table_size';
+  for (let i = SHEET_SIZES.length - 1; i > 0; i--) {
+    const v = { [key]: SHEET_SIZES[i], [other]: sheetSize(cfg[other]) };
+    if (probeHeight(v.sheet_table_size, v.sheet_cards_size) <= A4H + 1) return SHEET_SIZES[i];
+  }
+  return SHEET_SIZES[0];
+}
+async function updateSizeLimits() {
+  const run = ++limitsRun; sizeLimitsReady = true; await probeReady(); if (run !== limitsRun) return;
+  let changed = false; const max = {};
+  for (const [, key] of [SIZE_FIELDS[0], SIZE_FIELDS[1], SIZE_FIELDS[0]]) {   // table, cards, table again
+    const m = maxSize(key);
+    max[key] = m; if (sheetSize(cfg[key]) > m) { cfg[key] = m; changed = true; }
+  }
+  for (const [id, key] of SIZE_FIELDS) {
+    const field = $(id);
+    for (const o of field.options) o.disabled = +o.value > max[key];
+    field.value = String(sheetSize(cfg[key]));
+  }
+  $('sheet-fonts-hint').textContent = `أقصى حجم الآن: الجدول ${max.sheet_table_size}٪، البطاقات ${max.sheet_cards_size}٪. صغّر جزءاً لتكبّر الآخر؛ الورقة تبقى في صفحة A4 واحدة.`;
+  if (changed) { save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); }
 }
 
 // ---------------------------------------------------------------- settings form
@@ -159,12 +207,14 @@ async function init() {
   $('b-imgdel').onclick = () => change({ mosque_image: '' });
   $('reminder').onchange = async () => { cfg.reminder = $('reminder').checked; save();
     if (cfg.reminder) { await scheduleReminders(); toast('سيصلك إشعار عند دخول كل شهر هجري ✓'); } else { await cancelReminders(); toast('أُلغي التذكير'); } };
-  for (const [id, key] of [['sheet-font-table', 'sheet_table_size'], ['sheet-font-cards', 'sheet_cards_size']]) {
+  for (const [id, key] of SIZE_FIELDS) {
     const field = $(id);
     field.innerHTML = SHEET_SIZES.map(n => `<option value="${n}">${n}٪</option>`).join('');
     field.value = String(sheetSize(cfg[key]));
-    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); };
+    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); updateSizeLimits(); };
   }
+  // limits are measured only when the panel is opened (never at start-up: weak TV boxes)
+  $('sheet-fonts').addEventListener('toggle', () => { if ($('sheet-fonts').open) updateSizeLimits(); });
   $('sheet').addEventListener('load', () => {
     scaleFrames();
     const fonts = $('sheet').contentDocument?.fonts;

@@ -30,15 +30,12 @@ function gregAr(cc) {
   return S.GREG.ar;
 }
 
-export const SHEET_SIZES = [80, 90, 100, 110, 120];
+// each part of the sheet (table / bottom cards) has its own size; the app only offers the sizes that keep both on one A4 page
+export const SHEET_SIZES = [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
 export const sheetSize = value => SHEET_SIZES.includes(+value) ? +value : 100;
-function sheetLayout(cfg) {
-  const table = sheetSize(cfg.sheet_table_size) / 100, cards = sheetSize(cfg.sheet_cards_size) / 100;
-  return `
-html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
-/* The table's intrinsic height must reserve space before the cards, never paint underneath them. */
-.tbl{display:block;flex:1 0 auto!important} .tbl table{height:auto;table-layout:fixed;border-spacing:0 1px}
-.tbl th{padding:3px 1px;overflow-wrap:break-word;font-size:${12 * table}px}
+// size-dependent rules only: the app re-applies them in a hidden A4 probe to find the largest sizes that fit
+export function sheetSizeCss(table, cards) {
+  return `.tbl th{padding:3px 1px;overflow-wrap:break-word;font-size:${12 * table}px}
 .tbl th.side{width:26px} .tbl th.c1{width:21%}
 .tbl th small,.tbl td small,.tbl td.gd i{font-size:${9 * table}px}
 .tbl td{height:19px;padding:1px 2px;font-size:${13 * table}px;line-height:1.1}
@@ -51,6 +48,15 @@ html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!importan
 .bottom .evl .dt{min-width:0;white-space:normal;font-size:${10.5 * cards}px}
 .bottom .evl .fr{font-size:${10 * cards}px} .bottom .evl li{gap:4px;overflow-wrap:break-word}
 .bottom .chip{font-size:${11.5 * cards}px;padding:2px 4px;gap:3px} .bottom .chip span{font-size:${10 * cards}px}
+`;
+}
+function sheetLayout(cfg) {
+  const table = sheetSize(cfg.sheet_table_size) / 100, cards = sheetSize(cfg.sheet_cards_size) / 100;
+  return `
+html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+/* The table's intrinsic height must reserve space before the cards, never paint underneath them. */
+.tbl{display:block;flex:1 0 auto!important} .tbl table{height:auto;table-layout:fixed;border-spacing:0 1px}
+${sheetSizeCss(table, cards)}
 .foot{white-space:normal}
 /* If unusual content really exceeds A4, preserve it rather than cutting the ending. */
 html,body{height:auto;min-height:1123px;overflow:visible} .page{height:auto;min-height:1123px}
