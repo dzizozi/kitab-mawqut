@@ -45,7 +45,9 @@ function setTheme(k) {
 // The table and the bottom cards are sized separately; shrinking one frees room for the other, but the pair
 // must stay on one A4 page and never overlap. One hidden A4 probe, used one render at a time (no GPU burst).
 const SIZE_FIELDS = [['sheet-font-table', 'sheet_table_size'], ['sheet-font-cards', 'sheet_cards_size']];
-const A4H = 1123; let probe, probeKey = '', sizeLimitsReady = false, limitsRun = 0;
+// Android's print layout is taller than the screen one: measured on WebView 83, content up to 1079 px printed 1/1
+// and 1097 px printed 1/2 (QA round 6). Keep the content at most 1080 px.
+const A4H = 1123, PRINT_MARGIN = 43; let probe, probeKey = '', sizeLimitsReady = false, limitsRun = 0;
 // render the sheet once in the probe, then only swap the size rules and read the height (a reflow, no reload)
 const probeReady = () => new Promise(ok => {
   const key = cfg.theme + '|' + JSON.stringify({ ...cfg, sheet_table_size: 0, sheet_cards_size: 0 });
@@ -61,24 +63,29 @@ const probeReady = () => new Promise(ok => {
 function probeHeight(table, cards) {
   const d = probe.contentDocument; let s = d.getElementById('km-sz');
   if (!s) { s = d.createElement('style'); s.id = 'km-sz'; d.head.appendChild(s); }
-  s.textContent = sheetSizeCss(table / 100, cards / 100).replace(/(^|[;{\s])gap:[^;}]*;?/g, '$1');   // gaps stay as rendered
-  return d.documentElement.scrollHeight;
+  s.textContent = sheetSizeCss(table / 100, cards / 100).replace(/(^|[;{\s])gap:[^;}]*;?/g, '$1')   // gaps stay as rendered
+    + 'html,body,.page{min-height:0!important} .tbl,.bottom .card{break-inside:avoid}';   // measure like the print layout
+  const pg = d.querySelector('.page') || d.body;          // content height (the probe's viewport is A4 tall itself)
+  return Math.max(pg.scrollHeight, Math.ceil(pg.getBoundingClientRect().height));
 }
 function maxSize(key) {                            // largest size of this part that fits with the other part as set
   const other = key === 'sheet_table_size' ? 'sheet_cards_size' : 'sheet_table_size';
   for (let i = SHEET_SIZES.length - 1; i > 0; i--) {
     const v = { [key]: SHEET_SIZES[i], [other]: sheetSize(cfg[other]) };
-    if (probeHeight(v.sheet_table_size, v.sheet_cards_size) <= A4H + 1) return SHEET_SIZES[i];
+    if (probeHeight(v.sheet_table_size, v.sheet_cards_size) <= A4H - PRINT_MARGIN) return SHEET_SIZES[i];
   }
   return SHEET_SIZES[0];
 }
 async function updateSizeLimits() {
   const run = ++limitsRun; sizeLimitsReady = true; await probeReady(); if (run !== limitsRun) return;
-  let changed = false; const max = {};
+  // the size the user chose is kept apart (<key>_wanted): a style with less room lowers the applied size only,
+  // and coming back to a roomier style restores the choice
+  const before = SIZE_FIELDS.map(([, k]) => cfg[k]); const max = {};
+  for (const [, key] of SIZE_FIELDS) cfg[key] = sheetSize(cfg[key + '_wanted'] || cfg[key]);
   for (const [, key] of [SIZE_FIELDS[0], SIZE_FIELDS[1], SIZE_FIELDS[0]]) {   // table, cards, table again
-    const m = maxSize(key);
-    max[key] = m; if (sheetSize(cfg[key]) > m) { cfg[key] = m; changed = true; }
+    max[key] = maxSize(key); cfg[key] = Math.min(sheetSize(cfg[key + '_wanted'] || cfg[key]), max[key]);
   }
+  const changed = SIZE_FIELDS.some(([, k], i) => cfg[k] !== before[i]);
   for (const [id, key] of SIZE_FIELDS) {
     const field = $(id);
     for (const o of field.options) o.disabled = +o.value > max[key];
@@ -211,7 +218,7 @@ async function init() {
     const field = $(id);
     field.innerHTML = SHEET_SIZES.map(n => `<option value="${n}">${n}٪</option>`).join('');
     field.value = String(sheetSize(cfg[key]));
-    field.onchange = () => { cfg[key] = sheetSize(field.value); save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); updateSizeLimits(); };
+    field.onchange = () => { cfg[key] = cfg[key + '_wanted'] = sheetSize(field.value); save(); $('sheet').srcdoc = renderHtml(M, cfg, cfg.theme); updateSizeLimits(); };
   }
   // limits are measured only when the panel is opened (never at start-up: weak TV boxes)
   $('sheet-fonts').addEventListener('toggle', () => { if ($('sheet-fonts').open) updateSizeLimits(); });

@@ -6,7 +6,8 @@ fact (the work was done earlier in November 2026); they record what was compared
 ## 2026-12-03 — Sheet text sizes: each part on its own, inside one A4 page
 - **Chosen**: by the owner. The table and the bottom cards each have their own size, from 50 % to 200 %. Shrinking one part frees room for the other. The app disables every size that would push the sheet past one A4 page or make one part cover the other.
 - **How**: the sheet is rendered once in a hidden A4 probe. Only the size rules (`sheetSizeCss`) are swapped there, and the height is read: a reflow, with no new document. This runs only when the panel is open or the style changes, never at start-up. If a size no longer fits after a style change, it is lowered automatically.
-- **Measured** (WebView 83, Casablanca, Joumada II 1448): glass, table up to 140 % with the cards at 60 %; neo-brutalism only up to 110 %. The 30 table rows take most of the page, so shrinking the cards frees only a little room.
+- **Print margin** (QA round 6): Android's print layout is taller than the screen one. On WebView 83, content up to 1079 px printed on 1 page and 1097 px printed on 2. The limit is therefore content ≤ 1080 px, measured with the print rules. Latin month names in the header never split mid-word, and their size stops growing at 130 %. The size the user chose (`*_wanted`) is kept apart from the applied size, so a roomier style restores it.
+- **Measured** (WebView 83, real print preview, all 8 styles 1/1): with the cards at 50 %, the table goes up to 130–140 % (neo-brutalism 110 %). The 30 table rows take most of the page, so shrinking the cards frees only a little room.
 
 ## 2026-12-02 — Design gallery thumbnails («التصميم»)
 - **Options**:

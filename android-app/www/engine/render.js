@@ -38,6 +38,8 @@ export function sheetSizeCss(table, cards) {
   return `.tbl th{padding:3px 1px;overflow-wrap:break-word;font-size:${12 * table}px}
 .tbl th.side{width:26px} .tbl th.c1{width:21%}
 .tbl th small,.tbl td small,.tbl td.gd i{font-size:${9 * table}px}
+/* Latin month names (Septembre, Novembre, Décembre) never split mid-word: their size stops at 130 % */
+.tbl th small{font-size:${9 * Math.min(table, 1.3)}px;white-space:normal;overflow-wrap:normal;word-break:keep-all}
 .tbl td{height:19px;padding:1px 2px;font-size:${13 * table}px;line-height:1.1}
 .tbl td.day{white-space:normal;padding-right:4px;font-size:${11.5 * table}px}
 .tbl td.day small,.tbl td.gd i{white-space:nowrap}
