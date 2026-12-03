@@ -77,3 +77,6 @@ fact (the work was done earlier in November 2026); they record what was compared
   2. Native Kotlin per platform — − two code bases.
 - **Chosen**: 1 for Android phone/TV, Python desktop app for Windows/macOS/Linux printing — decided by us.
 - **Why**: free and open-source, one UI for phone and mosque TV.
+
+## Owner decision 03/12/2026: «شاركنا الأجر»
+Button → «شارك التطبيق» (phone: share sheet with the download-page link; TV/desktop: QR code) and under it «ادعم التطبيق» (Patreon QR/link, voluntary, no benefit, hidden on iOS). Full spec: C:/Users/Admin/Developer/SHARE-AJR-SPEC.md. Decided by: owner. Waits for: download-page host + Patreon page name.
