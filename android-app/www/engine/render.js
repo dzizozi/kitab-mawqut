@@ -73,6 +73,8 @@ html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!importan
 /* the rows share any room left on the page, so no empty band stays under the last day (owner, 2026-12-03) */
 ${sheetSizeCss(table, cards)}
 .foot{white-space:normal}
+/* Latin subtitles inside RTL headings keep their own direction, so «(estimation)» prints with its brackets right */
+.card h3 small,.bottom h3 small{direction:ltr;unicode-bidi:isolate}
 /* If unusual content really exceeds A4, preserve it rather than cutting the ending. */
 html,body{height:auto;min-height:1123px;overflow:visible} .page{height:auto;min-height:1123px}
 /* print = exactly one A4 page: the app keeps the content shorter than the page, so only decorations past the edge are cut */

@@ -3,6 +3,16 @@
 One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
 fact (the work was done earlier in November 2026); they record what was compared at the time and why.
 
+## 2026-12-04 — Gradient titles on the printed sheet
+- **Problem** (QA round 9): Android's "Save as PDF" (Skia) drew thin boxes around text painted with `background: linear-gradient` + `background-clip: text` (glass «month», y2k title and month). The screen was fine.
+- **Options**:
+  1. A solid colour in print only.
+  2. Redraw these titles as SVG `<text>` filled with a `linearGradient`.
+  3. Leave it as is.
+- **Chosen**: 1, decided by us. `printSolidText()` in `engine/render.js` turns every `background-clip:text` rule of the style into its gradient's darkest colour inside `@media print`. It is generic (any future style), needs no new markup, and was verified in real PDFs of all 8 styles (no boxes, 1 page).
+- **Why not 2**: it would change the sheet's markup in every style and the font fitting of long month names, for a difference that shows only on paper. We can revisit it if the owner wants the gradient on paper.
+- **Same round**: the y2k header colours were darkened (#0068a3 / #c4008c, small Latin line #a8007a), because the cyan and pink ends were under 3:1 on the light panel. Latin subtitles in the cards (`h3 small`) are now LTR-isolated, so «(estimation)» keeps its brackets in print.
+
 ## 2026-12-03 — Sheet sizes, follow-up after the owner's test of 2.3.0
 - **Owner report**: each part still had a limit, and an empty band remained under the big table.
 - **Causes**:

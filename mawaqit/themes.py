@@ -302,13 +302,13 @@ body { color: #2a0a4a; background: linear-gradient(135deg, #c9f4ff 0%, #f4c6ff 3
   border: 3px solid #c0c7d6; box-shadow: 0 0 0 2px #fff inset, 0 0 0 1px #8a92a6, 0 8px 22px rgba(122,0,255,.22) }
 .head { background: linear-gradient(180deg, #ffffff 0%, #dfe5f2 48%, #b8c2d8 52%, #eef2fb 100%) }
 .h-title { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 28px;
-  background: linear-gradient(90deg, #ff2fb8, #7a00ff, #00b7ff); -webkit-background-clip: text; color: transparent }
+  background: linear-gradient(90deg, #c4008c, #7a00ff, #0068a3); -webkit-background-clip: text; color: transparent }
 .h-left .h-title { font-size: 22px } .h-sub { color: #7a00ff; font-weight: 800; letter-spacing: 4px }
 .emblem { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c6ccdc 55%, #7e8799);
   box-shadow: 0 4px 10px rgba(122,0,255,.35) } .ic { fill: url(#holo) }
 .month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px;
-  background: linear-gradient(90deg, #00b7ff, #ff2fb8); -webkit-background-clip: text; color: transparent }
-.month-fr { color: #ff2fb8; font-weight: 800 }
+  background: linear-gradient(90deg, #0068a3, #c4008c); -webkit-background-clip: text; color: transparent }
+.month-fr { color: #a8007a; font-weight: 800 }   /* >= 4.5:1 on the header panel (QA round 10) */
 .meta { color: #4b1a7a; font-weight: 700 } .meta b { color: #ff2fb8 } .dua { color: #7a00ff }
 thead th { color: #fff; background: linear-gradient(180deg, #ff8be1 0%, #ff2fb8 50%, #c4008c 100%); text-shadow: 0 1px 0 #8a0063 }
 thead th.c1 { border-radius: 0 20px 20px 0 } thead th.cl { border-radius: 20px 0 0 20px }
