@@ -35,19 +35,22 @@ async function refresh(all = true) {
   if (cfg.reminder) scheduleReminders();
 }
 function setTheme(k) {
+  const changed = cfg.theme !== k;
   cfg.theme = k; document.body.dataset.theme = k; save();
   document.querySelectorAll('.th').forEach(e => e.classList.toggle('on', e.dataset.k === k));
   $('sheet').srcdoc = renderHtml(M, cfg, k);
-  if (sizeLimitsReady) setTimeout(updateSizeLimits, 600);   // another style has other room: re-check the limits
+  // another style has other room: re-check the limits (and lower a size that no longer fits), not at start-up
+  if (changed || sizeLimitsReady) setTimeout(updateSizeLimits, 600);
 }
 
 // ---------------------------------------------------------------- sheet text sizes (owner, 2026-12-03)
 // The table and the bottom cards are sized separately; shrinking one frees room for the other, but the pair
 // must stay on one A4 page and never overlap. One hidden A4 probe, used one render at a time (no GPU burst).
 const SIZE_FIELDS = [['sheet-font-table', 'sheet_table_size'], ['sheet-font-cards', 'sheet_cards_size']];
-// Android's print layout is taller than the screen one: measured on WebView 83, content up to 1079 px printed 1/1
-// and 1097 px printed 1/2 (QA round 6). Keep the content at most 1080 px.
-const A4H = 1123, PRINT_MARGIN = 43; let probe, probeKey = '', sizeLimitsReady = false, limitsRun = 0;
+// Android prints at another pixel density: the 30 rows round up and the sheet grows by 26–44 px (measured in a
+// saved PDF, 2026-12-03). Keep the natural content 45 px shorter than A4; the rows then stretch to fill the page
+// on screen and in print, so no empty band shows. render.js also clips print to exactly one page.
+const A4H = 1123, PRINT_MARGIN = 45; let probe, probeKey = '', sizeLimitsReady = false, limitsRun = 0;
 // render the sheet once in the probe, then only swap the size rules and read the height (a reflow, no reload)
 const probeReady = () => new Promise(ok => {
   const key = cfg.theme + '|' + JSON.stringify({ ...cfg, sheet_table_size: 0, sheet_cards_size: 0 });

@@ -31,7 +31,7 @@ function gregAr(cc) {
 }
 
 // each part of the sheet (table / bottom cards) has its own size; the app only offers the sizes that keep both on one A4 page
-export const SHEET_SIZES = [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200];
+export const SHEET_SIZES = Array.from({ length: 31 }, (_, i) => 50 + i * 5);   // 50 … 200 in steps of 5
 export const sheetSize = value => SHEET_SIZES.includes(+value) ? +value : 100;
 // size-dependent rules only: the app re-applies them in a hidden A4 probe to find the largest sizes that fit
 export function sheetSizeCss(table, cards) {
@@ -57,12 +57,14 @@ function sheetLayout(cfg) {
   return `
 html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
 /* The table's intrinsic height must reserve space before the cards, never paint underneath them. */
-.tbl{display:block;flex:1 0 auto!important} .tbl table{height:auto;table-layout:fixed;border-spacing:0 1px}
+.tbl{display:flex!important;flex-direction:column;flex:1 0 auto!important} .tbl table{flex:1 0 auto;height:auto;table-layout:fixed;border-spacing:0 1px}
+/* the rows share any room left on the page, so no empty band stays under the last day (owner, 2026-12-03) */
 ${sheetSizeCss(table, cards)}
 .foot{white-space:normal}
 /* If unusual content really exceeds A4, preserve it rather than cutting the ending. */
 html,body{height:auto;min-height:1123px;overflow:visible} .page{height:auto;min-height:1123px}
-@media print{html,body,.page{min-height:0} .tbl,.bottom .card{break-inside:avoid}}
+/* print = exactly one A4 page: the app keeps the content shorter than the page, so only decorations past the edge are cut */
+@media print{html,body{min-height:0;height:1122px!important;overflow:hidden} .page{min-height:0;height:1122px;overflow:hidden} .tbl,.bottom .card{break-inside:avoid} .tbl table{height:auto!important}}
 `;
 }
 // Flex `gap` is ignored by Android WebView 66–83 (Chrome 84+ feature): the sheet's header, event list and footer
@@ -165,5 +167,13 @@ export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
   <div class="panel card"><h3>${UI.next[0]} <small>${UI.next[L]}</small></h3><div class="chips">${chips}</div></div>
  </div>
  <div class="foot"><span>${esc(source)}${footNote}</span><span>${esc(sourceR)} · ${p2(now.getDate())}/${p2(now.getMonth() + 1)}/${now.getFullYear()}</span></div>
-</div></body></html>`;
+</div><script>(function(){
+/* WebView 83 does not stretch a table inside a flex panel: give the table the panel's height in px so the rows share
+   the room left on the page (no empty band under the last day). Skipped in the app's hidden size probe. */
+function fill(){var tb=document.querySelector('.tbl'),t=tb&&tb.querySelector('table');if(!t)return;
+ try{if(window.frameElement&&window.frameElement.getAttribute('aria-hidden')==='true')return;}catch(e){}
+ t.style.height='';var cs=getComputedStyle(tb),h=tb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ if(h>t.offsetHeight+1)t.style.height=Math.floor(h)+'px';}
+fill();window.addEventListener('load',fill);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);
+})();</script></body></html>`;
 }

@@ -3,6 +3,21 @@
 One entry per workflow / feature / method. Newest at the top. Entries dated 2026-11-27 were written down after the
 fact (the work was done earlier in November 2026); they record what was compared at the time and why.
 
+## 2026-12-03 — Sheet sizes, follow-up after the owner's test of 2.3.0
+- **Owner report**: each part still had a limit, and an empty band remained under the big table.
+- **Causes**:
+  - 2.3.0 kept the content 45 px shorter than A4 to survive Android printing. That margin showed on screen as an empty band, because WebView 83 does not stretch a `<table>` inside a flex panel.
+  - Size steps were 10 %, so the next step often did not fit.
+  - Android prints at another pixel density: the 30 rows round up, and the sheet grows by 26–44 px. This was measured in PDFs saved through Android's own print dialog.
+- **Fix**:
+  - A small script in the sheet gives the table the panel's height in px, so the rows share the room left and no band stays on screen.
+  - Sizes go in steps of 5 %.
+  - Print is clipped to exactly one A4 page.
+  - The print WebView is attached (transparent) with JS on, and waits for the fonts.
+  - A style change re-checks the limits, even before the panel is opened.
+- **Verified**: real "Save as PDF" on the emulator, all 8 styles at the maximum table size with the cards at 50 %. Every PDF is 1 page with the footer visible.
+- **Limit that remains**: a part can only grow while the whole sheet still fits one A4 page. With the cards at 50 %, the table reaches 115–140 % depending on the style.
+
 ## 2026-12-03 — Sheet text sizes: each part on its own, inside one A4 page
 - **Chosen**: by the owner. The table and the bottom cards each have their own size, from 50 % to 200 %. Shrinking one part frees room for the other. The app disables every size that would push the sheet past one A4 page or make one part cover the other.
 - **How**: the sheet is rendered once in a hidden A4 probe. Only the size rules (`sheetSizeCss`) are swapped there, and the height is read: a reflow, with no new document. This runs only when the panel is open or the style changes, never at start-up. If a size no longer fits after a style change, it is lowered automatically.
