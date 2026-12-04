@@ -257,7 +257,7 @@ td.day { font-family: 'Amiri'; font-size: 14px } td.hd { color: #7a1f1f } td.gd 
 td.gd i { background: #7b1f24; color: #fff8e6; border-radius: 3px } td.acc { color: #7a1f1f }
 tr.fri td { background: rgba(122,140,60,.18) } tr.fri td.day { color: #3f5a12 } tr.sun td.day { color: #a3171c }
 tr.ev td { background: rgba(212,168,74,.35) } tr.ev td.hd::after { color: #a3171c } tr.next td { color: #8a7656 }
-.vbadge { background: linear-gradient(90deg, #7b1f24, #5a1418); color: #f5d98b; border-radius: 4px; font-family: 'Amiri'; font-size: 11px; line-height: .95 }   /* the two words stay inside the badge */
+.vbadge { background: linear-gradient(90deg, #7b1f24, #5a1418); color: #f5d98b; border-radius: 4px; font-family: 'Amiri'; font-size: 10px; line-height: 1.25; min-width: 30px; padding: 6px 4px }   /* the two words apart and inside the badge */
 .moonb { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, #c9973f) } .moonb .ic { fill: #5a3a17 }
 .card h3 { color: #7a1f1f; font-family: 'Amiri'; font-size: 16px } .evl { font-family: 'Amiri'; font-size: 13px; line-height: 1.2 }
 .evl .dt { color: #7a1f1f } .dot { background: #a3171c } .dot.relig { background: #3f5a12 }
