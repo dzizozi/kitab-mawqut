@@ -36,7 +36,7 @@ body { direction: rtl; position: relative; -webkit-print-color-adjust: exact; pr
 table { width: 100%; height: 100%; border-collapse: separate; border-spacing: 0 2px }
 thead th { font-weight: 700; font-size: 13px; padding: 4px 2px 3px; line-height: 1.15 }
 thead th.side { background: none !important; border: 0 !important; box-shadow: none !important }
-thead th small { display: block; font-family: 'Segoe UI', 'UILatin'; font-weight: 600; font-size: 9.5px; letter-spacing: .5px; opacity: .85 }
+thead th small { display: block; font-family: 'Segoe UI', 'UILatin'; font-weight: 600; font-size: 9.5px; letter-spacing: .5px }
 tbody td { text-align: center; line-height: 1; padding: 0 2px; font-family: 'Segoe UI', 'UILatin', sans-serif;
   font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px }
 td.day { text-align: right; padding-right: 10px; font-family: 'Noto Kufi Arabic'; font-size: 12.5px; font-weight: 700; white-space: nowrap }
@@ -60,7 +60,7 @@ tr.ev td.hd::after { content: '✦'; font-size: 10px; margin-right: 2px }
 .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px }
 .chip { padding: 3px 8px; font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center }
 .chip span { font-family: 'Segoe UI', 'UILatin'; font-weight: 600; font-size: 11px }
-.foot { display: flex; justify-content: space-between; gap: 10px; font-size: 9px; line-height: 1.3; padding: 0 10px; opacity: .85; white-space: nowrap }
+.foot { display: flex; justify-content: space-between; gap: 10px; font-size: 9px; line-height: 1.3; padding: 0 10px; white-space: nowrap }
 .foot span:last-child { font-family: 'Segoe UI', 'UILatin'; direction: ltr }
 '''
 
@@ -93,17 +93,17 @@ thead th { color: #fff; background: linear-gradient(180deg, rgba(20,128,106,.88)
 thead th.c1 { border-radius: 0 14px 14px 0 } thead th.cl { border-radius: 14px 0 0 14px }
 tbody td { background: rgba(255,255,255,.38); color: #1d3447 }
 td.day { border-radius: 0 10px 10px 0 } td.isha { border-radius: 10px 0 0 10px }
-td.hd { color: #a0701b } td.gd { color: #3d5a72 } td.gd i { color: #fff; background: #5a7bd8; border-radius: 8px }
+td.hd { color: #7b5614 } td.gd { color: #3d5a72 } td.gd i { color: #fff; background: #5a7bd8; border-radius: 8px }
 td.acc { color: #8b1d4a }
-tr.fri td { background: rgba(20,150,120,.20) } tr.fri td.day { color: #0b7a62 } tr.sun td.day { color: #c0392b }
+tr.fri td { background: rgba(20,150,120,.20) } tr.fri td.day { color: #08604d } tr.sun td.day { color: #c0392b }
 tr.ev td { background: rgba(247,200,115,.42) } tr.ev td.hd::after { color: #c98a1a }
 tr.next td { background: rgba(159,180,255,.3); color: #3c4f9c }
 .vbadge, .moonb { background: rgba(23,50,74,.82); color: #fff; border-radius: 12px } .moonb { border-radius: 50% }
-.card h3 { color: #0f5e4f } .evl .dt { color: #a0701b }
+.card h3 { color: #0f5e4f } .evl .dt { color: #7b5614 }
 .dot { background: #c98a1a } .dot.relig { background: #14806a }
 .chip { border-radius: 12px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.85) }
 .chip.ram { background: linear-gradient(135deg, rgba(20,150,120,.85), rgba(13,92,78,.9)); color: #fff } .chip.ram span { color: #e6fff7 }
-.foot { color: #587489 }
+.foot { color: #354653 }
 ''')
 
 # ------------------------------------------------------------------ 2. Neo-brutalism
@@ -126,7 +126,7 @@ thead th { background: #a3e635; color: #000; border-top: 3px solid #000; border-
 thead th.c1 { border-right: 3px solid #000 } thead th.cl { border-left: 3px solid #000 }
 tbody td { background: #fff; color: #000; border-bottom: 2px solid #000; font-weight: 700 }
 td.day { border-right: 2px solid #000 } td.isha { border-left: 2px solid #000 }
-td.gd i { background: #000; color: #fff } td.acc { color: #d0006f }
+td.gd i { background: #000; color: #fff } td.acc { color: #d0006f } tr.fri td.acc { color: #9c0053 }
 tr.fri td { background: #23d2ff } tr.sun td.day { color: #e8000b }
 tr.ev td { background: #ffd43b } tr.next td { background: #e5e5e5 }
 .vbadge { background: #ff90e8; color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 #000 }
@@ -153,7 +153,7 @@ body { color: #1c1c1e; background: #eceef2 }
 .month { font-family: 'Noto Kufi Arabic'; font-size: 26px; color: #fff } .month-fr { color: #ccfbf1 }
 .meta { background: #fff; border-radius: 18px; padding: 6px 14px; color: #3a3a3c } .meta b { color: #0f766e }
 .dua { color: #7c5e10 }
-thead th { background: #f2f2f7; color: #3a3a3c } thead th small { color: #8e8e93 }
+thead th { background: #f2f2f7; color: #3a3a3c } thead th small { color: #565659 }
 thead th.c1 { border-radius: 0 12px 12px 0 } thead th.cl { border-radius: 12px 0 0 12px }
 tbody td { background: #fff; color: #1c1c1e; border-bottom: 1px solid #f0f0f3 }
 td.hd { color: #0f766e } td.gd { color: #636366 } td.gd i { background: #e0e7ff; color: #3730a3; border-radius: 6px }
@@ -168,7 +168,7 @@ tr.ev td { background: #fef3c7 } tr.ev td.hd::after { color: #d97706 } tr.next t
 .evl .dt { color: #0f766e } .dot { background: #f59e0b } .dot.relig { background: #0f766e }
 .chip { background: #2c2c2e; border-radius: 12px; color: #fff } .chip span { color: #aeaeb2 }
 .chip.ram { background: #0f766e } .chip.ram span { color: #ccfbf1 }
-.foot { color: #8e8e93 }
+.foot { color: #565659 }
 ''')
 
 # ------------------------------------------------------------------ 4. Swiss style
@@ -215,21 +215,21 @@ body { color: #3b2f5c; background: linear-gradient(160deg, #efe6ff, #ffe9f3 60%,
 .ic { fill: #fff }
 .month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px; color: #6d4bd1 } .month-fr { color: #b8326c; font-weight: 700 }
 .meta { color: #6b5b95 } .meta b { color: #6d4bd1 } .dua { color: #b0567f }
-thead th { background: #a78bfa; color: #fff; box-shadow: inset -3px -3px 6px rgba(70,30,160,.3), inset 3px 3px 6px rgba(255,255,255,.4) }
+thead th { background: #7b66b9; color: #fff; box-shadow: inset -3px -3px 6px rgba(70,30,160,.3), inset 3px 3px 6px rgba(255,255,255,.4) }
 thead th.c1 { border-radius: 0 18px 18px 0 } thead th.cl { border-radius: 18px 0 0 18px }
 tbody td { background: #fff; color: #3b2f5c }
 td.day { border-radius: 0 14px 14px 0 } td.isha { border-radius: 14px 0 0 14px }
-td.hd { color: #e2558f } td.gd { color: #7a6ca8 } td.gd i { background: #7dd3fc; color: #0c4a6e; border-radius: 10px }
+td.hd { color: #ab406c } td.gd { color: #6c6095 } td.gd i { background: #7dd3fc; color: #0c4a6e; border-radius: 10px }
 td.acc { color: #6d4bd1 }
-tr.fri td { background: #d9f99d } tr.sun td.day { color: #ef4444 }
-tr.ev td { background: #ffe1ef } tr.ev td.hd::after { color: #e2558f } tr.next td { background: #e0f2fe }
+tr.fri td { background: #d9f99d } tr.sun td.day { color: #c03030 }
+tr.ev td { background: #ffe1ef } tr.ev td.hd::after { color: #ab406c } tr.next td { background: #e0f2fe }
 .vbadge { background: #ffb4d2; color: #7a1f4a; border-radius: 14px; box-shadow: inset -3px -3px 6px rgba(160,40,90,.2), inset 3px 3px 6px #fff }
 .moonb { background: #ffd98a; border-radius: 50% } .moonb .ic { fill: #fff }
-.card h3 { color: #6d4bd1 } .evl .dt { color: #e2558f }
+.card h3 { color: #6d4bd1 } .evl .dt { color: #ab406c }
 .dot { background: #e2558f } .dot.relig { background: #a78bfa }
 .chip { border-radius: 16px; background: #fff; box-shadow: 4px 4px 10px rgba(126,96,191,.18), inset -2px -2px 5px rgba(126,96,191,.12) }
 .chip.ram { background: #86efac; color: #14532d } .chip.ram span { color: #166534 }
-.foot { color: #8a7bb8 }
+.foot { color: #554c72 }
 ''')
 
 # ------------------------------------------------------------------ 6. Skeuomorphism
@@ -309,14 +309,14 @@ body { color: #2a0a4a; background: linear-gradient(135deg, #c9f4ff 0%, #f4c6ff 3
 .month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px;
   background: linear-gradient(90deg, #0068a3, #c4008c); -webkit-background-clip: text; color: transparent }
 .month-fr { color: #a8007a; font-weight: 800 }   /* >= 4.5:1 on the header panel (QA round 10) */
-.meta { color: #4b1a7a; font-weight: 700 } .meta b { color: #ff2fb8 } .dua { color: #7a00ff }
-thead th { color: #fff; background: linear-gradient(180deg, #ff8be1 0%, #ff2fb8 50%, #c4008c 100%); text-shadow: 0 1px 0 #8a0063 }
+.meta { color: #4b1a7a; font-weight: 700 } .meta b { color: #c6248f } .dua { color: #7a00ff }
+thead th { color: #fff; background: linear-gradient(180deg, #d32798 0%, #c4008c 50%, #a8007a 100%); text-shadow: 0 1px 0 #8a0063 }
 thead th.c1 { border-radius: 0 20px 20px 0 } thead th.cl { border-radius: 20px 0 0 20px }
 tbody td { background: rgba(255,255,255,.75); color: #2a0a4a }
 td.day { border-radius: 0 20px 20px 0 } td.isha { border-radius: 20px 0 0 20px }
 td.hd { color: #7a00ff } td.gd i { background: linear-gradient(90deg, #00b7ff, #7a00ff); color: #fff; border-radius: 10px }
 td.acc { color: #d1007e }
-tr.fri td { background: linear-gradient(180deg, #e3fbff, #a9ecff) } tr.sun td.day { color: #ff1f5a }
+tr.fri td { background: linear-gradient(180deg, #e3fbff, #a9ecff) } tr.sun td.day { color: #c11744 }
 tr.ev td { background: linear-gradient(180deg, #fffbd1, #ffe96b) } tr.ev td.hd::after { color: #ff2fb8 }
 tr.next td { background: rgba(230,230,250,.8); color: #8a7aa8 }
 .vbadge { background: linear-gradient(90deg, #00b7ff, #7a00ff); color: #fff; border-radius: 14px }
