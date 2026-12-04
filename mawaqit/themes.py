@@ -84,7 +84,7 @@ body { color: #17324a; background: linear-gradient(140deg, #dff5ee 0%, #e9eefc 4
 .panel { background: rgba(255,255,255,.42); backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(255,255,255,.75);
   border-radius: 22px; box-shadow: 0 8px 30px rgba(30,70,100,.13), inset 0 1px 0 rgba(255,255,255,.9) }
 .skyline { display: block; fill: rgba(255,255,255,.6) }
-.h-title { color: #0f5e4f } .h-left .h-title { color: #17324a } .h-sub { color: #4b6a80 }
+.h-title { color: #0f5e4f } .h-left .h-title { color: #17324a } .h-sub { color: #3b5568 }
 .emblem { border-radius: 50%; background: rgba(255,255,255,.55); border: 1px solid #fff; box-shadow: 0 6px 18px rgba(184,134,47,.25) }
 .ic { fill: url(#gold) }
 .month { background: linear-gradient(180deg, #d6a645, #8a5a12); -webkit-background-clip: text; color: transparent }
@@ -148,9 +148,9 @@ body { color: #1c1c1e; background: #eceef2 }
 .head .h-mid { background: #0f766e; color: #fff; align-items: center }
 .head .h-left { background: #fde68a }
 .h-title { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 26px; color: #1c1c1e } .h-left .h-title { font-size: 22px }
-.h-sub { color: #8e8e93; font-weight: 600 } .h-left .h-sub { color: #7c5e10 }
+.h-sub { color: #6e6e73; font-weight: 600 } .h-left .h-sub { color: #7c5e10 }
 .emblem { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.18) } .ic { width: 28px; height: 28px; fill: #fde68a }
-.month { font-family: 'Noto Kufi Arabic'; font-size: 26px; color: #fff } .month-fr { color: #99f6e4 }
+.month { font-family: 'Noto Kufi Arabic'; font-size: 26px; color: #fff } .month-fr { color: #ccfbf1 }
 .meta { background: #fff; border-radius: 18px; padding: 6px 14px; color: #3a3a3c } .meta b { color: #0f766e }
 .dua { color: #7c5e10 }
 thead th { background: #f2f2f7; color: #3a3a3c } thead th small { color: #8e8e93 }
@@ -209,11 +209,11 @@ body { color: #3b2f5c; background: linear-gradient(160deg, #efe6ff, #ffe9f3 60%,
 .b3 { width: 120px; height: 120px; background: #c8f1dc; bottom: 150px; right: -40px }
 .panel { background: #fbf8ff; border-radius: 34px;
   box-shadow: 14px 14px 30px rgba(126,96,191,.22), inset -8px -8px 16px rgba(126,96,191,.12), inset 8px 8px 16px #fff }
-.h-title { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 28px; color: #6d4bd1 } .h-left .h-title { color: #e2558f; font-size: 23px }
-.h-sub { color: #9b8bc4; font-weight: 700 }
+.h-title { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 28px; color: #6d4bd1 } .h-left .h-title { color: #b8326c; font-size: 23px }
+.h-sub { color: #6e5aa8; font-weight: 700 }
 .emblem { border-radius: 50%; background: #ffd98a; box-shadow: 6px 6px 14px rgba(200,140,40,.35), inset -5px -5px 10px rgba(180,110,0,.25), inset 5px 5px 10px #fff3cf }
 .ic { fill: #fff }
-.month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px; color: #6d4bd1 } .month-fr { color: #e2558f; font-weight: 700 }
+.month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px; color: #6d4bd1 } .month-fr { color: #b8326c; font-weight: 700 }
 .meta { color: #6b5b95 } .meta b { color: #6d4bd1 } .dua { color: #b0567f }
 thead th { background: #a78bfa; color: #fff; box-shadow: inset -3px -3px 6px rgba(70,30,160,.3), inset 3px 3px 6px rgba(255,255,255,.4) }
 thead th.c1 { border-radius: 0 18px 18px 0 } thead th.cl { border-radius: 18px 0 0 18px }
@@ -243,10 +243,10 @@ body { color: #3b2a14; background: radial-gradient(circle at 30% 20%, #f7ecd2, #
 .page { padding: 24px 26px 14px; gap: 12px }
 .head { background: linear-gradient(180deg, #f5d98b, #d4a84a 45%, #b9862c 55%, #e7c470); border-color: #7a5418 }
 .skyline { display: block; fill: rgba(90,58,23,.25) }
-.h-title { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.8), 0 -1px 0 rgba(80,50,10,.5) } .h-sub { color: #5a3a17; font-weight: 700 }
+.h-title { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.8), 0 -1px 0 rgba(80,50,10,.5) } .h-sub { color: #3a2408; font-weight: 700 }
 .emblem { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, #c9973f 70%, #8a5d1d);
   box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 2px 2px rgba(255,255,255,.7) } .ic { fill: #5a3a17 }
-.month { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.9), 0 -1px 0 rgba(80,50,10,.5) } .month-fr { color: #5a3a17; font-weight: 700 }
+.month { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.9), 0 -1px 0 rgba(80,50,10,.5) } .month-fr { color: #3a2408; font-weight: 700 }
 .meta { color: #5a3a17; font-family: 'Amiri'; font-size: 13.5px } .meta b { color: #7a1f1f } .dua { color: #7a1f1f }
 .tbl { padding: 8px 10px }
 thead th { color: #fff8e6; font-family: 'Amiri'; font-size: 15px; background: linear-gradient(#7b1f24, #5a1418);
@@ -303,7 +303,7 @@ body { color: #2a0a4a; background: linear-gradient(135deg, #c9f4ff 0%, #f4c6ff 3
 .head { background: linear-gradient(180deg, #ffffff 0%, #dfe5f2 48%, #b8c2d8 52%, #eef2fb 100%) }
 .h-title { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 28px;
   background: linear-gradient(90deg, #c4008c, #7a00ff, #0068a3); -webkit-background-clip: text; color: transparent }
-.h-left .h-title { font-size: 22px } .h-sub { color: #7a00ff; font-weight: 800; letter-spacing: 4px }
+.h-left .h-title { font-size: 22px } .h-sub { color: #5c00c4; font-weight: 800; letter-spacing: 4px }
 .emblem { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #c6ccdc 55%, #7e8799);
   box-shadow: 0 4px 10px rgba(122,0,255,.35) } .ic { fill: url(#holo) }
 .month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px;
