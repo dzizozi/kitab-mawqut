@@ -52,6 +52,18 @@ export function sheetSizeCss(table, cards) {
 .bottom .chip{font-size:${11.5 * cards}px;padding:2px 4px;gap:3px} .bottom .chip span{font-size:${10 * cards}px}
 `;
 }
+// Gradient text (background-clip:text) prints with thin boxes around it in Android's PDF (QA round 9, glass / y2k):
+// in print, such titles use one solid colour taken from their own gradient.
+function printSolidText(css) {
+  const out = []; const re = /([^{}]+)\{([^}]*background-clip:\s*text[^}]*)\}/g; let m;
+  while ((m = re.exec(css))) {
+    const hex = (m[2].match(/#[0-9a-f]{6}/gi) || []); if (!hex.length) continue;
+    const lum = h => .299 * parseInt(h.substr(1, 2), 16) + .587 * parseInt(h.substr(3, 2), 16) + .114 * parseInt(h.substr(5, 2), 16);
+    const c = hex.reduce((d, h) => lum(h) < lum(d) ? h : d);      // the gradient's darkest colour: best contrast on paper
+    out.push(`${m[1].trim()}{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:${c}!important;-webkit-text-fill-color:${c}!important}`);
+  }
+  return out.length ? `@media print{${out.join('')}}` : '';
+}
 function sheetLayout(cfg) {
   const table = sheetSize(cfg.sheet_table_size) / 100, cards = sheetSize(cfg.sheet_cards_size) / 100;
   return `
@@ -146,7 +158,7 @@ export function renderHtml(M, cfg, theme, fontBase = 'fonts/') {
     : `<div class="h-left"><div class="h-title">${UI.in_city[0]} ${esc(cityAr)}</div><div class="h-sub">${esc(cfg.city_name)}</div></div>`;
   const fontCss = FONTS.map(([f, n, w]) => `@font-face{font-family:'${f}';src:url('${fontBase}${n}');font-weight:${w}}`).join('');
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(monthAr)} ${M.annee}</title>
-<style>${fontCss}${noFlexGap(S.themes[theme].css + sheetLayout(cfg))}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
+<style>${fontCss}${noFlexGap(S.themes[theme].css + sheetLayout(cfg) + printSolidText(S.themes[theme].css))}</style></head><body class="t-${theme}">${DEFS}${BGDECO}
 <div class="page">
  <div class="panel head">
   <div class="h-right"><div class="h-title">${UI.title[0]}</div><div class="h-sub">${UI.title[L]}</div></div>
