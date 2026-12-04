@@ -46,7 +46,7 @@ td.gd i { font-style: normal; font-family: 'Noto Kufi Arabic'; font-size: 9.5px;
 td.side { width: 26px; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important }
 tr.ev td.hd::after { content: '✦'; font-size: 10px; margin-right: 2px }
 .vbadge { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10.5px; font-weight: 700;
-  padding: 6px 3px; margin: 0 auto; width: 20px; height: 52px; display: flex; align-items: center; justify-content: center; line-height: 1 }
+  padding: 6px 3px; margin: 0 auto; width: auto; min-width: 20px; height: 52px; display: flex; align-items: center; justify-content: center; line-height: 1 }
 .moonb { width: 18px; height: 18px; margin: 0 auto; display: grid; place-items: center } .moonb .ic { width: 12px; height: 12px }
 .bottom { display: grid; grid-template-columns: 1.05fr 1fr; gap: 8px }
 .card { padding: 8px 14px }
@@ -88,21 +88,21 @@ body { color: #17324a; background: linear-gradient(140deg, #dff5ee 0%, #e9eefc 4
 .emblem { border-radius: 50%; background: rgba(255,255,255,.55); border: 1px solid #fff; box-shadow: 0 6px 18px rgba(184,134,47,.25) }
 .ic { fill: url(#gold) }
 .month { background: linear-gradient(180deg, #d6a645, #8a5a12); -webkit-background-clip: text; color: transparent }
-.month-fr { color: #8a6420 } .meta { color: #33536b } .meta b { color: #0f5e4f } .dua { color: #6b5313 }
+.month-fr { color: #8a6420 } .meta { color: #33536b } .meta b { color: #0b4d41 } .dua { color: #6b5313 }
 thead th { color: #fff; background: linear-gradient(180deg, rgba(20,128,106,.88), rgba(13,92,78,.92)) }
 thead th.c1 { border-radius: 0 14px 14px 0 } thead th.cl { border-radius: 14px 0 0 14px }
 tbody td { background: rgba(255,255,255,.38); color: #1d3447 }
 td.day { border-radius: 0 10px 10px 0 } td.isha { border-radius: 10px 0 0 10px }
-td.hd { color: #7b5614 } td.gd { color: #3d5a72 } td.gd i { color: #fff; background: #5a7bd8; border-radius: 8px }
-td.acc { color: #8b1d4a }
-tr.fri td { background: rgba(20,150,120,.20) } tr.fri td.day { color: #08604d } tr.sun td.day { color: #c0392b }
+td.hd { color: #7b5614 } td.gd { color: #3d5a72 } td.gd i { color: #fff; background: #4763c2; border-radius: 8px }
+td.acc { color: #8b1d4a } tr.fri td.hd { color: #6e4c10 }
+tr.fri td { background: rgba(20,150,120,.20) } tr.fri td.day { color: #08604d } tr.sun td.day { color: #b03326 }
 tr.ev td { background: rgba(247,200,115,.42) } tr.ev td.hd::after { color: #c98a1a }
 tr.next td { background: rgba(159,180,255,.3); color: #3c4f9c }
 .vbadge, .moonb { background: rgba(23,50,74,.82); color: #fff; border-radius: 12px } .moonb { border-radius: 50% }
 .card h3 { color: #0f5e4f } .evl .dt { color: #7b5614 }
 .dot { background: #c98a1a } .dot.relig { background: #14806a }
 .chip { border-radius: 12px; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.85) }
-.chip.ram { background: linear-gradient(135deg, rgba(20,150,120,.85), rgba(13,92,78,.9)); color: #fff } .chip.ram span { color: #e6fff7 }
+.chip.ram { background: linear-gradient(135deg, #1d7a67, #0d5c4e); color: #fff } .chip.ram span { color: #e6fff7 }
 .foot { color: #354653 }
 ''')
 
@@ -126,7 +126,7 @@ thead th { background: #a3e635; color: #000; border-top: 3px solid #000; border-
 thead th.c1 { border-right: 3px solid #000 } thead th.cl { border-left: 3px solid #000 }
 tbody td { background: #fff; color: #000; border-bottom: 2px solid #000; font-weight: 700 }
 td.day { border-right: 2px solid #000 } td.isha { border-left: 2px solid #000 }
-td.gd i { background: #000; color: #fff } td.acc { color: #d0006f } tr.fri td.acc { color: #9c0053 }
+td.gd i { background: #000; color: #fff } td.acc { color: #d0006f } tr.fri td.acc, tr.ev td.acc { color: #9c0053 }
 tr.fri td { background: #23d2ff } tr.sun td.day { color: #e8000b }
 tr.ev td { background: #ffd43b } tr.next td { background: #e5e5e5 }
 .vbadge { background: #ff90e8; color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 #000 }
@@ -243,7 +243,7 @@ body { color: #3b2a14; background: radial-gradient(circle at 30% 20%, #f7ecd2, #
 .page { padding: 24px 26px 14px; gap: 12px }
 .head { background: linear-gradient(180deg, #f5d98b, #d4a84a 45%, #b9862c 55%, #e7c470); border-color: #7a5418 }
 .skyline { display: block; fill: rgba(90,58,23,.25) }
-.h-title { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.8), 0 -1px 0 rgba(80,50,10,.5) } .h-sub { color: #3a2408; font-weight: 700 }
+.h-title { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.8), 0 -1px 0 rgba(80,50,10,.5) } .h-sub { color: #2e1c05; font-weight: 700 }
 .emblem { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, #c9973f 70%, #8a5d1d);
   box-shadow: 0 3px 6px rgba(0,0,0,.4), inset 0 2px 2px rgba(255,255,255,.7) } .ic { fill: #5a3a17 }
 .month { color: #4a2f0c; text-shadow: 0 1px 0 rgba(255,240,200,.9), 0 -1px 0 rgba(80,50,10,.5) } .month-fr { color: #3a2408; font-weight: 700 }
@@ -257,12 +257,12 @@ td.day { font-family: 'Amiri'; font-size: 14px } td.hd { color: #7a1f1f } td.gd 
 td.gd i { background: #7b1f24; color: #fff8e6; border-radius: 3px } td.acc { color: #7a1f1f }
 tr.fri td { background: rgba(122,140,60,.18) } tr.fri td.day { color: #3f5a12 } tr.sun td.day { color: #a3171c }
 tr.ev td { background: rgba(212,168,74,.35) } tr.ev td.hd::after { color: #a3171c } tr.next td { color: #8a7656 }
-.vbadge { background: linear-gradient(90deg, #7b1f24, #5a1418); color: #f5d98b; border-radius: 4px; font-family: 'Amiri'; font-size: 12px }
+.vbadge { background: linear-gradient(90deg, #7b1f24, #5a1418); color: #f5d98b; border-radius: 4px; font-family: 'Amiri'; font-size: 11px; line-height: .95 }   /* the two words stay inside the badge */
 .moonb { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6d8, #c9973f) } .moonb .ic { fill: #5a3a17 }
 .card h3 { color: #7a1f1f; font-family: 'Amiri'; font-size: 16px } .evl { font-family: 'Amiri'; font-size: 13px; line-height: 1.2 }
 .evl .dt { color: #7a1f1f } .dot { background: #a3171c } .dot.relig { background: #3f5a12 }
 .chip { background: linear-gradient(#fffdf6, #efe0bf); border: 1px solid #c6a96f; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.2); font-family: 'Amiri'; font-size: 13.5px }
-.chip.ram { background: linear-gradient(#5f8a2c, #3f5a12); color: #fff } .chip.ram span { color: #eef7d8 }
+.chip.ram { background: linear-gradient(#4f7420, #3f5a12); color: #fff } .chip.ram span { color: #eef7d8 }
 .foot { color: #5a3a17 }
 ''')
 
@@ -309,17 +309,17 @@ body { color: #2a0a4a; background: linear-gradient(135deg, #c9f4ff 0%, #f4c6ff 3
 .month { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 30px;
   background: linear-gradient(90deg, #0068a3, #c4008c); -webkit-background-clip: text; color: transparent }
 .month-fr { color: #a8007a; font-weight: 800 }   /* >= 4.5:1 on the header panel (QA round 10) */
-.meta { color: #4b1a7a; font-weight: 700 } .meta b { color: #c6248f } .dua { color: #7a00ff }
+.meta { color: #4b1a7a; font-weight: 700 } .meta b { color: #9c1a70 } .dua { color: #7a00ff }
 thead th { color: #fff; background: linear-gradient(180deg, #d32798 0%, #c4008c 50%, #a8007a 100%); text-shadow: 0 1px 0 #8a0063 }
 thead th.c1 { border-radius: 0 20px 20px 0 } thead th.cl { border-radius: 20px 0 0 20px }
 tbody td { background: rgba(255,255,255,.75); color: #2a0a4a }
 td.day { border-radius: 0 20px 20px 0 } td.isha { border-radius: 20px 0 0 20px }
 td.hd { color: #7a00ff } td.gd i { background: linear-gradient(90deg, #00b7ff, #7a00ff); color: #fff; border-radius: 10px }
-td.acc { color: #d1007e }
+td.acc { color: #d1007e } tr.fri td.acc { color: #9e0062 }
 tr.fri td { background: linear-gradient(180deg, #e3fbff, #a9ecff) } tr.sun td.day { color: #c11744 }
 tr.ev td { background: linear-gradient(180deg, #fffbd1, #ffe96b) } tr.ev td.hd::after { color: #ff2fb8 }
 tr.next td { background: rgba(230,230,250,.8); color: #8a7aa8 }
-.vbadge { background: linear-gradient(90deg, #00b7ff, #7a00ff); color: #fff; border-radius: 14px }
+.vbadge { background: linear-gradient(90deg, #006bb8, #7a00ff); color: #fff; border-radius: 14px }
 .moonb { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #b8c2d8) } .moonb .ic { fill: #7a00ff }
 .card h3 { color: #7a00ff } .evl .dt { color: #d1007e }
 .dot { background: #ff2fb8 } .dot.relig { background: #00b7ff }
